@@ -21,13 +21,160 @@
     </nav>
   </header>
   <main class="shell content-shell">
-    <p class="eyebrow">Scheduled Content</p>
-    <section class="page-intro locked-page">
-      <p class="kicker">Week 13 &middot; Week 13</p>
-      <h1>Not Yet Available</h1>
-      <p class="body">Release pending instructor approval. The instructor may release it earlier.</p>
-      <a class="button" href="../">Return to all weeks</a>
+    <p class="eyebrow">Weekly Guide</p>
+    <section class="page-intro">
+      <p class="kicker">Week 13 · November 22-28, 2026</p>
+      <h1>Week 13: Wave Propagation and Wireless Coverage</h1>
     </section>
+
+    <aside class="callout rolling-guide-note">
+      <p class="eyebrow">Rolling Weekly Guide</p>
+      <h2>This week&#x27;s lecture material is complete.</h2>
+    </aside>
+
+    <div class="lesson-stack">
+    <article class="lesson">
+      <div class="lesson-heading">
+        <p class="lesson-number">Lecture 35 / Mon</p>
+        <h2>Wave Propagation and Wireless Coverage</h2>
+        <p class="meta">November 23, 2026</p>
+        <a class="button" href="../../assets/slides/lecture-35-slides.pptx" download>Lecture 35 slides (.pptx)</a>
+      </div>
+      <div class="topic-columns">
+        <section>
+          <h3>Digital Communications Foundations</h3>
+        <ul>
+          <li>Connect traveling waves on cables with electromagnetic propagation through a room.</li>
+          <li>Wavelength and frequency: lambda = c/f, with explicit SI conversions.</li>
+          <li>Free-space path loss as a far-field reference, with distance and wavelength in metres.</li>
+          <li>Received-power budget, supplied antenna gains, receiver threshold and margin.</li>
+          <li>Reflection, refraction, diffraction, absorption and shadowing.</li>
+          <li>Multipath addition, partial cancellation, local fading and delayed-symbol overlap.</li>
+          <li>Controlled comparisons of signal level, noise/interference and packet delivery.</li>
+        </ul>
+        </section>
+        <section class="accent-panel">
+          <h3>Cybersecurity Connection</h3>
+        <ul>
+          <li>Coverage and outside reception affect availability and potential interception exposure.</li>
+          <li>Beacon reception does not establish protected-payload access or authenticated origin.</li>
+          <li>Placement and power changes involve indoor-coverage/outside-exposure tradeoffs.</li>
+          <li>Encryption and authentication serve purposes that a room boundary cannot guarantee.</li>
+          <li>Source-on/off comparisons support an availability inference, not an inference of malicious intent.</li>
+        </ul>
+        </section>
+      </div>
+    </article>
+    </div>
+
+    <section class="study-materials">
+      <p class="eyebrow">Recall and Apply</p>
+      <h2>Definitions and Formulas</h2>
+      <div class="topic-columns">
+        <section class="content-panel">
+          <h3>Important Definitions</h3>
+        <dl class="definition-list">
+          <div><dt>wavelength</dt><dd>Distance between corresponding points, such as adjacent peaks, in a repeating wave.</dd></div>
+          <div><dt>frequency</dt><dd>Number of cycles per second, measured in hertz.</dd></div>
+          <div><dt>free-space path loss</dt><dd>Ideal reference loss between isotropic antennas on an unobstructed path sufficiently far from the antennas.</dd></div>
+          <div><dt>isotropic antenna</dt><dd>Ideal reference with equal gain in every direction; 0 dBi refers to that gain reference.</dd></div>
+          <div><dt>receiver threshold</dt><dd>Input power needed for a specified receiver mode and performance target under stated conditions.</dd></div>
+          <div><dt>margin</dt><dd>Predicted received power minus the stated receiver threshold.</dd></div>
+          <div><dt>reflection</dt><dd>A wave contribution returns from a boundary or surface.</dd></div>
+          <div><dt>refraction</dt><dd>A wave changes speed across a material boundary and can change direction at oblique incidence.</dd></div>
+          <div><dt>diffraction</dt><dd>Wave energy spreads around an edge or opening into a geometrically shadowed region.</dd></div>
+          <div><dt>shadowing</dt><dd>Signal reduction caused by an obstruction.</dd></div>
+          <div><dt>multipath</dt><dd>Copies of a transmission reach a receiver by different routes, with different delays and phases.</dd></div>
+          <div><dt>fading</dt><dd>Received signal strength varies with location, time or propagation conditions.</dd></div>
+          <div><dt>beacon</dt><dd>Public wireless announcement that advertises a network.</dd></div>
+        </dl>
+        </section>
+        <section class="content-panel formula-panel">
+          <h3>Equations and Relationships</h3>
+        <ul class="formula-list">
+          <li><span class="formula-label">Wavelength</span><span class="equation">λ = c / f. Use c = 3.00 × 10<sup>8</sup> m/s and f in Hz. At 2.40 GHz, λ = 0.125 m.</span></li>
+          <li><span class="formula-label">Free-space path loss</span><span class="equation">L<sub>FS,dB</sub> = 20 log<sub>10</sub>(4 π d / λ). Put both d and λ in metres. The ratio inside log<sub>10</sub> is dimensionless.</span></li>
+          <li><span class="formula-label">Received power</span><span class="equation">P<sub>r,dBm</sub> = P<sub>t,dBm</sub> + G<sub>t,dBi</sub> + G<sub>r,dBi</sub> - L<sub>FS,dB</sub> - L<sub>other,dB</sub>. Gains are stated relative to isotropic antennas; count each loss once.</span></li>
+          <li><span class="formula-label">Margin</span><span class="equation">received power (dBm) minus receiver threshold (dBm), giving a result in dB. Positive reference margin does not guarantee indoor delivery.</span></li>
+          <li><span class="formula-label">Worked 10.0 m reference at 2.40 GHz</span><span class="equation">60.0 dB path loss. With 20.0 dBm transmit power, both gains 0 dBi and other losses 2.0 dB, P<sub>r</sub> = −42.0 dBm. Against −70.0 dBm, margin is 28.0 dB.</span></li>
+          <li><span class="formula-relationship">Free space omits walls, reflected routes and interference. Do not use a universal loss for one wall or infer a guaranteed indoor range.</span></li>
+        </ul>
+        </section>
+      </div>
+    </section>
+
+
+    <section class="study-materials reference-materials">
+      <p class="eyebrow">Quick Reference</p>
+      <h2>Important Tables</h2>
+      <div class="reference-tables">
+      <section class="content-panel reference-table">
+        <h3>Paths and Reception</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Mechanism</th><th scope="col">What the illustration means</th></tr></thead>
+          <tbody>
+          <tr><td>Reflection</td><td>A surface provides a returning or redirected path.</td></tr>
+          <tr><td>Refraction</td><td>A speed change across a boundary can bend a path.</td></tr>
+          <tr><td>Diffraction</td><td>Energy reaches around an edge or opening.</td></tr>
+          <tr><td>Shadowing</td><td>An obstruction reduces the received signal.</td></tr>
+          <tr><td>Multipath</td><td>Copies combine and may strengthen or weaken reception; delays can also overlap symbols.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+      <section class="content-panel reference-table">
+        <h3>Constructed Room Observations</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Location</th><th scope="col">Signal and delivery</th></tr></thead>
+          <tbody>
+          <tr><td>A</td><td>−58 dBm, 98 / 100 packets</td></tr>
+          <tr><td>B</td><td>−82 dBm, 22 / 100 packets</td></tr>
+          <tr><td>C</td><td>−59 dBm, 97 / 100 packets</td></tr>
+          <tr><td>Setup</td><td>A/B/C are all about 10 m away. Use the same receiver, channel, transmitter settings and orientation.</td></tr>
+          <tr><td>Count</td><td>Packets received out of 100 in each constructed trial. This is not BER.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+      <section class="content-panel reference-table">
+        <h3>Constructed Interference Comparison</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Source</th><th scope="col">Interference and delivery</th></tr></thead>
+          <tbody>
+          <tr><td>off</td><td>Noise + interference −92 dBm, 98 / 100 packets</td></tr>
+          <tr><td>on</td><td>Noise + interference −67 dBm, 55 / 100 packets</td></tr>
+          <tr><td>off again</td><td>Noise + interference −92 dBm, 97 / 100 packets</td></tr>
+          <tr><td>Setup</td><td>At A, desired signal stays at −58 dBm. Packet counts are out of 100.</td></tr>
+          <tr><td>Measurement</td><td>Desired signal and noise/interference are separate estimates over the same measurement bandwidth.</td></tr>
+          <tr><td>Limit</td><td>The constructed comparison links source activity and delivery. It does not establish malicious intent.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+      </div>
+    </section>
+
+
+    <section class="study-panel">
+      <p class="eyebrow">Check Your Understanding</p>
+      <h2>Study Questions</h2>
+        <ul class="questions">
+          <li>Calculate wavelength at 2.40 GHz using c = 3.00 × 10^8 m/s.</li>
+          <li>With the worked 20 dBm / 0 dBi / 0 dBi / 2 dB settings, calculate loss, received power and margin at 20 m against a −70 dBm threshold.</li>
+          <li>Distinguish a reflected path, a refracted path and a diffracted path in a drawing.</li>
+          <li>Explain why two nearby working locations do not guarantee reception between them.</li>
+          <li>Propose a controlled comparison for a suspected obstacle, local fade or interference problem.</li>
+          <li>State what a decoded beacon outside the room establishes and what needs different evidence.</li>
+        </ul>
+    </section>
+
+    <nav class="pager" aria-label="Week navigation">
+      <a href="../week-12/">&larr; Week 12</a>
+      <a href="../week-14/">Week 14 &rarr;</a>
+    </nav>
   </main>
   <footer class="site-footer shell">
     <p>CYBER 327: Digital Communications with cybersecurity applications.</p>
