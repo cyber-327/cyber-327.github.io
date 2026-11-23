@@ -29,7 +29,7 @@
 
     <aside class="callout rolling-guide-note">
       <p class="eyebrow">Rolling Weekly Guide</p>
-      <h2>Updated through Lecture 33.</h2>
+      <h2>This week&#x27;s lecture material is complete.</h2>
     </aside>
 
     <div class="lesson-stack">
@@ -96,6 +96,37 @@
         </section>
       </div>
     </article>
+    <article class="lesson">
+      <div class="lesson-heading">
+        <p class="lesson-number">Lecture 34 / Fri</p>
+        <h2>Reflections, TDR, and Cable Tamper Evidence</h2>
+        <p class="meta">November 20, 2026</p>
+        <a class="button" href="../../assets/slides/lecture-34-slides.pptx" download>Lecture 34 slides (.pptx)</a>
+      </div>
+      <div class="topic-columns">
+        <section>
+          <h3>Digital Communications Foundations</h3>
+        <ul>
+          <li>Continue Wednesday&#x27;s cable-assembly investigation with incident and reflected waves.</li>
+          <li>Define TDR through a step-source/sampler diagram and calibrated reference plane.</li>
+          <li>Interpret ideal measured open, short and matched traces, distinguishing total voltage from reflected contribution.</li>
+          <li>Calculate signed voltage reflection coefficients and reflected voltage for resistive loads with real Z0.</li>
+          <li>Connect reflected power fraction to squared coefficient magnitude and introduce standing waves under continuous sinusoidal excitation.</li>
+          <li>Derive round-trip distance d = vt/2; work isolated-return and multiple-feature examples.</li>
+          <li>Discuss effective rise time, bandwidth, reference plane, velocity, loss and multiple-reflection limitations without adding a resolution formula exercise.</li>
+        </ul>
+        </section>
+        <section class="accent-panel">
+          <h3>Cybersecurity Connection</h3>
+        <ul>
+          <li>Combine constructed TDR changes with Wednesday&#x27;s 100 MHz loss comparison.</li>
+          <li>Separate measured electrical change, model-based location and evidence of device function or intent.</li>
+          <li>Consider connector damage, installation changes, approved adapters and added hardware.</li>
+          <li>Verify setup, repeat the comparison, localize, then inspect/substitute approved sections and check maintenance records within authorization.</li>
+        </ul>
+        </section>
+      </div>
+    </article>
     </div>
 
     <section class="study-materials">
@@ -125,6 +156,13 @@
           <div><dt>reflection</dt><dd>A wave returning after an impedance change.</dd></div>
           <div><dt>attenuation</dt><dd>Reduction of signal strength along a path; calibrated insertion loss measures delivered-power reduction in the specified setup and can include mismatch effects.</dd></div>
           <div><dt>skin effect</dt><dd>Increasing concentration of alternating current near conductor surfaces as frequency rises, increasing effective conductor resistance.</dd></div>
+          <div><dt>incident wave</dt><dd>Wave traveling toward a load or impedance change.</dd></div>
+          <div><dt>reflected wave</dt><dd>Wave traveling back after an impedance change.</dd></div>
+          <div><dt>TDR</dt><dd>Time-domain reflectometry; launch a controlled transition and observe the returned response against time.</dd></div>
+          <div><dt>reference plane</dt><dd>Calibrated position from which the relevant timing and distance are defined.</dd></div>
+          <div><dt>voltage reflection coefficient</dt><dd>Reflected/incident voltage ratio at the same plane; the simple signed formula below assumes real Z0 and a resistive load.</dd></div>
+          <div><dt>standing wave</dt><dd>Spatial variation in voltage amplitude produced by forward and reflected sinusoidal waves.</dd></div>
+          <div><dt>tap</dt><dd>Added connection or coupling structure used to observe a path; a TDR feature alone does not establish that function.</dd></div>
         </dl>
         </section>
         <section class="content-panel formula-panel">
@@ -143,6 +181,12 @@
           <li><span class="formula-relationship">Cascaded compatible losses under the stated test assumptions add in dB; subtract total loss from the input dBm level to predict output.</span></li>
           <li><span class="formula-relationship">Geometry and dielectric material affect propagation and impedance. More length of the same uniform cable adds delay and usually loss, rather than simply multiplying its nominal Z0.</span></li>
           <li><span class="formula-relationship">Skin effect has no universal 10 MHz onset. Frequency-dependent loss and reflections can reduce receiver margin; actual errors and achievable rate depend on the complete link.</span></li>
+          <li><span class="formula-label">Voltage reflection coefficient</span><span class="equation">Γ = (Z<sub>L</sub> - Z0) / (Z<sub>L</sub> + Z0) = V<sub>reflected</sub> / V<sub>incident</sub>.</span></li>
+          <li><span class="formula-label">Reflected voltage</span><span class="equation">V<sub>reflected</sub> = Γ × V<sub>incident</sub>. Compare voltages at the same reference point and account for line loss when necessary.</span></li>
+          <li><span class="formula-label">Measured total in the simplified step model</span><span class="equation">V<sub>measured</sub> = V<sub>incident</sub> + V<sub>reflected</sub>.</span></li>
+          <li><span class="formula-relationship">Reflected power fraction = magnitude(Gamma)^2, for waves on the same real-impedance line at the same plane.</span></li>
+          <li><span class="formula-label">One-way distance from the reference plane</span><span class="equation">d = v × t<sub>return</sub> / 2, with v in m/s and t<sub>return</sub> the round-trip interval in seconds.</span></li>
+          <li><span class="formula-relationship">Finite system rise time can merge nearby responses; velocity uncertainty and reference errors limit distance estimates. Complex discontinuities and multiple reflections require care.</span></li>
         </ul>
         </section>
       </div>
@@ -207,6 +251,34 @@
         </table>
       </div>
       </section>
+      <section class="content-panel reference-table">
+        <h3>Ideal Resistive-Load Cases</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Condition</th><th scope="col">Reflected voltage relative to incident</th></tr></thead>
+          <tbody>
+          <tr><td>Matched: Z_L = Z0</td><td>Gamma = 0; no ideal load return.</td></tr>
+          <tr><td>Open end</td><td>Gamma = +1; same polarity.</td></tr>
+          <tr><td>Shorted end</td><td>Gamma = -1; opposite polarity.</td></tr>
+          <tr><td>Resistive Z_L &gt; Z0</td><td>Positive partial return, between 0 and +1.</td></tr>
+          <tr><td>Resistive 0 &lt; Z_L &lt; Z0</td><td>Negative partial return, between -1 and 0.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+      <section class="content-panel reference-table">
+        <h3>Qualify the Investigation</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Evidence</th><th scope="col">Supported next step and limit</th></tr></thead>
+          <tbody>
+          <tr><td>New early return under fixed settings</td><td>Estimate a region, then compare and inspect. It does not identify a tap.</td></tr>
+          <tr><td>Repeatable extra insertion loss</td><td>Check the changed assembly and its connections at the stated frequencies. Function and intent need other evidence.</td></tr>
+          <tr><td>No new resolved feature</td><td>Report the comparison&#x27;s resolution and conditions; do not guarantee that no added hardware exists.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
       </div>
     </section>
 
@@ -228,6 +300,11 @@
           <li>How can the same path introduce delay, loss and reflections?</li>
           <li>A 24.0 m path has v = 2.00 × 10^8 m/s. Find one-way delay. A calibrated test applies −4.0 dBm and delivers −11.0 dBm; find loss, then predict output with another 3.0 dB.</li>
           <li>What does a repeatable before/inserted/restored comparison establish, and what further evidence would a tampering claim need?</li>
+          <li>Why does an ideal short give a negative reflected contribution while the measured total can become zero?</li>
+          <li>For a real 100 Ω line and resistive 60 Ω load, find Γ and the reflected voltage for an incident 0.60 V wave.</li>
+          <li>An isolated return arrives after 200 ns at v = 1.80 × 10^8 m/s. Estimate its one-way location from the reference plane.</li>
+          <li>What controls must stay fixed before interpreting an added early return and extra loss as a physical-path change?</li>
+          <li>Which observations support inspection, and which additional evidence would establish device purpose or intent?</li>
         </ul>
     </section>
 
