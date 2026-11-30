@@ -21,13 +21,118 @@
     </nav>
   </header>
   <main class="shell content-shell">
-    <p class="eyebrow">Scheduled Content</p>
-    <section class="page-intro locked-page">
-      <p class="kicker">Week 14 &middot; Week 14</p>
-      <h1>Not Yet Available</h1>
-      <p class="body">Rolling release begins at 11:59 PM the evening before the first lecture. The instructor may release it earlier.</p>
-      <a class="button" href="../">Return to all weeks</a>
+    <p class="eyebrow">Weekly Guide</p>
+    <section class="page-intro">
+      <p class="kicker">Week 14 · November 29-December 5, 2026</p>
+      <h1>Week 14: Light, Optical Waves, and Optical Communication Foundations</h1>
     </section>
+
+    <aside class="callout rolling-guide-note">
+      <p class="eyebrow">Rolling Weekly Guide</p>
+      <h2>Updated through Lecture 36.</h2>
+    </aside>
+
+    <div class="lesson-stack">
+    <article class="lesson">
+      <div class="lesson-heading">
+        <p class="lesson-number">Lecture 36 / Mon</p>
+        <h2>Light, Optical Waves, and Optical Communication Foundations</h2>
+        <p class="meta">November 30, 2026</p>
+        <a class="button" href="../../assets/slides/lecture-36-slides.pptx" download>Lecture 36 slides (.pptx)</a>
+      </div>
+      <div class="topic-columns">
+        <section>
+          <h3>Digital Communications Foundations</h3>
+        <ul>
+          <li>Electrical data, optical source, guided signal, detector and recovered bits</li>
+          <li>Frequency, phase speed and wavelength: 1310 nm worked example</li>
+          <li>Refraction and Snell’s law: normal, index direction and worked air-to-glass angle</li>
+          <li>Total internal reflection: critical-angle calculation and comparison</li>
+          <li>Modes, bend loss and source/fiber/detector compatibility</li>
+          <li>Physical-layer evidence and the limits of security claims</li>
+        </ul>
+        </section>
+        <section class="accent-panel">
+          <h3>Cybersecurity Connection</h3>
+        <ul>
+          <li>Separate optical signal detection, recovered bits and authenticated identity.</li>
+          <li>Protect optical access and endpoints; a guided optical path does not prove confidentiality.</li>
+        </ul>
+        </section>
+      </div>
+    </article>
+    </div>
+
+    <section class="study-materials">
+      <p class="eyebrow">Recall and Apply</p>
+      <h2>Definitions and Formulas</h2>
+      <div class="topic-columns">
+        <section class="content-panel">
+          <h3>Important Definitions</h3>
+        <dl class="definition-list">
+          <div><dt>refractive index</dt><dd>Ratio of vacuum light speed to phase speed in a material: n = c/v.</dd></div>
+          <div><dt>normal</dt><dd>Imaginary line perpendicular to a boundary; measure incidence and refraction angles from it.</dd></div>
+          <div><dt>refraction</dt><dd>Change in direction at oblique incidence when light crosses into a medium with a different wave speed.</dd></div>
+          <div><dt>critical angle</dt><dd>Incidence angle in the higher-index medium that gives a 90° refracted ray.</dd></div>
+          <div><dt>total internal reflection</dt><dd>For light going from higher to lower index, reflection when incidence exceeds the critical angle in the ideal boundary model.</dd></div>
+          <div><dt>mode</dt><dd>A supported electromagnetic field pattern in a waveguide.</dd></div>
+          <div><dt>photodiode</dt><dd>Detector that converts received optical energy into an electrical signal.</dd></div>
+        </dl>
+        </section>
+        <section class="content-panel formula-panel">
+          <h3>Equations and Relationships</h3>
+        <ul class="formula-list">
+          <li><span class="formula-relationship">v = c/n and λ₀ = c/f. Here λ₀ is vacuum wavelength; in the medium λ = λ₀/n. Frequency stays the same across a stationary boundary.</span></li>
+          <li><span class="formula-label">Snell’s law</span><span class="equation">n₁ sin θ₁ = n₂ sin θ₂. Both angles are measured from the normal.</span></li>
+          <li><span class="formula-label">Critical angle</span><span class="equation">θc = sin⁻¹(n₂/n₁), only for n₁ &gt; n₂. Total internal reflection requires θ₁ &gt; θc.</span></li>
+          <li><span class="formula-label">Worked example</span><span class="equation">At λ₀ = 1310 nm and n = 1.50, f ≈ 229 THz, v = 2.00 × 10⁸ m/s and wavelength in the material ≈ 873 nm.</span></li>
+          <li><span class="formula-label">Worked example</span><span class="equation">Air (n₁ = 1.00) to glass (n₂ = 1.50), θ₁ = 30°: θ₂ = sin⁻¹[(1.00/1.50) sin 30°] ≈ 19.5°.</span></li>
+          <li><span class="formula-label">Worked example</span><span class="equation">Core n₁ = 1.48 and cladding n₂ = 1.46: θc ≈ 80.6° from the normal. An 82° incidence exceeds it; 75° does not.</span></li>
+        </ul>
+        </section>
+      </div>
+    </section>
+
+
+    <section class="study-materials reference-materials">
+      <p class="eyebrow">Quick Reference</p>
+      <h2>Important Tables</h2>
+      <div class="reference-tables">
+      <section class="content-panel reference-table">
+        <h3>Single-Mode and Multimode</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Mode choice</th><th scope="col">Meaning and remaining limits</th></tr></thead>
+          <tbody>
+          <tr><td>Single-mode</td><td>Fundamental spatial mode at the operating wavelength; avoids intermodal spreading. Other dispersion, loss and receiver requirements still matter.</td></tr>
+          <tr><td>Multimode</td><td>Multiple supported spatial modes can have different delays. Dispersion, loss and receiver requirements still matter.</td></tr>
+          <tr><td>Both</td><td>A mode is a field pattern, not a literal ray. Reach depends on the complete source, fiber and receiver system.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+      </div>
+    </section>
+
+
+    <section class="study-panel">
+      <p class="eyebrow">Check Your Understanding</p>
+      <h2>Study Questions</h2>
+        <ul class="questions">
+          <li>For a core index of 1.50 and cladding index of 1.47, calculate the critical angle. Decide whether incidence at 80° and at 75° meets the ideal total-internal-reflection condition. Draw the normal before comparing.</li>
+          <li>Explain both total-internal-reflection conditions and why single-mode fiber still has timing limitations.</li>
+        </ul>
+    </section>
+
+    <aside class="callout locked-callout">
+      <p class="eyebrow">Friday Lab</p>
+      <h2>Lab 13 is not yet available</h2>
+      <p>Release pending instructor approval. The instructor may release it earlier.</p>
+    </aside>
+    <nav class="pager" aria-label="Week navigation">
+      <a href="../week-13/">&larr; Week 13</a>
+      <a href="../week-15/">Week 15 &rarr;</a>
+    </nav>
   </main>
   <footer class="site-footer shell">
     <p>CYBER 327: Digital Communications with cybersecurity applications.</p>
