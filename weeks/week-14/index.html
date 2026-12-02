@@ -29,7 +29,7 @@
 
     <aside class="callout rolling-guide-note">
       <p class="eyebrow">Rolling Weekly Guide</p>
-      <h2>Updated through Lecture 36.</h2>
+      <h2>Updated through Lecture 37.</h2>
     </aside>
 
     <div class="lesson-stack">
@@ -61,6 +61,35 @@
         </section>
       </div>
     </article>
+    <article class="lesson">
+      <div class="lesson-heading">
+        <p class="lesson-number">Lecture 37 / Wed</p>
+        <h2>Fiber Optic Systems, Losses, OTDR, and WDM</h2>
+        <p class="meta">December 2, 2026</p>
+        <a class="button" href="../../assets/slides/lecture-37-slides.pptx" download>Lecture 37 slides (.pptx)</a>
+      </div>
+      <div class="topic-columns">
+        <section>
+          <h3>Digital Communications Foundations</h3>
+        <ul>
+          <li>dB power ratios versus dBm levels</li>
+          <li>Constructed loss budget, received power and receiver margin</li>
+          <li>Loss versus pulse spreading; compare spread with bit interval</li>
+          <li>OTDR return-time distance, event interpretation and calibrated reference</li>
+          <li>Dead zones, pulse width and launch/receive leads</li>
+          <li>WDM aggregate rate and the limits of working-link evidence</li>
+        </ul>
+        </section>
+        <section class="accent-panel">
+          <h3>Cybersecurity Connection</h3>
+        <ul>
+          <li>Power margin and WDM capacity are delivery properties, not encryption.</li>
+          <li>A changed power level or OTDR event needs a baseline and alternative explanations.</li>
+          <li>Bound the Bradley et al. (2024) findings to the tested fiber designs and conditions.</li>
+        </ul>
+        </section>
+      </div>
+    </article>
     </div>
 
     <section class="study-materials">
@@ -77,6 +106,13 @@
           <div><dt>total internal reflection</dt><dd>For light going from higher to lower index, reflection when incidence exceeds the critical angle in the ideal boundary model.</dd></div>
           <div><dt>mode</dt><dd>A supported electromagnetic field pattern in a waveguide.</dd></div>
           <div><dt>photodiode</dt><dd>Detector that converts received optical energy into an electrical signal.</dd></div>
+          <div><dt>dBm</dt><dd>Power level relative to 1 mW: P_dBm = 10 log10(P_mW/1 mW).</dd></div>
+          <div><dt>dB loss</dt><dd>A power ratio: L = 10 log10(P_in/P_out). Positive loss is subtracted from a power level.</dd></div>
+          <div><dt>margin</dt><dd>Received power minus the receiver threshold for the stated mode and performance target.</dd></div>
+          <div><dt>dispersion</dt><dd>Spreading of a pulse because its components arrive at different times.</dd></div>
+          <div><dt>OTDR</dt><dd>Optical time-domain reflectometer: sends a pulse and measures returned light versus time to investigate events along a fiber.</dd></div>
+          <div><dt>dead zone</dt><dd>Region after a reflective event where the OTDR cannot resolve a further event or measure its loss to the stated criterion.</dd></div>
+          <div><dt>WDM</dt><dd>Wavelength-division multiplexing: different optical wavelength channels share one fiber.</dd></div>
         </dl>
         </section>
         <section class="content-panel formula-panel">
@@ -88,6 +124,16 @@
           <li><span class="formula-label">Worked example</span><span class="equation">At λ₀ = 1310 nm and n = 1.50, f ≈ 229 THz, v = 2.00 × 10⁸ m/s and wavelength in the material ≈ 873 nm.</span></li>
           <li><span class="formula-label">Worked example</span><span class="equation">Air (n₁ = 1.00) to glass (n₂ = 1.50), θ₁ = 30°: θ₂ = sin⁻¹[(1.00/1.50) sin 30°] ≈ 19.5°.</span></li>
           <li><span class="formula-label">Worked example</span><span class="equation">Core n₁ = 1.48 and cladding n₂ = 1.46: θc ≈ 80.6° from the normal. An 82° incidence exceeds it; 75° does not.</span></li>
+          <li><span class="formula-relationship">Total loss = fiber length × loss per unit length + connector losses + splice losses + other stated losses. Count each item once.</span></li>
+          <li><span class="formula-relationship">P_r,dBm = P_t,dBm − L_total,dB; margin = P_r,dBm − threshold_dBm.</span></li>
+          <li><span class="formula-relationship">Bit interval T_b = 1/R_b for the stated binary bit-rate example.</span></li>
+          <li><span class="formula-relationship">OTDR event distance d = v_g × round-trip time / 2. Use group velocity or group index and a calibrated reference.</span></li>
+          <li><span class="formula-relationship">Aggregate gross rate is the sum of the supported wavelength-channel rates; it is not guaranteed application throughput.</span></li>
+          <li><span class="formula-label">Worked example</span><span class="equation">Constructed 3.0 km link: 0.40 dB/km, two connector pairs at 0.50 dB each, three splices at 0.20 dB each. Total loss = 1.20 + 1.00 + 0.60 = 2.80 dB.</span></li>
+          <li><span class="formula-label">Worked example</span><span class="equation">With transmitter −3.0 dBm and threshold −12.0 dBm, received power = −5.8 dBm and margin = 6.2 dB. These are supplied teaching specifications.</span></li>
+          <li><span class="formula-label">Worked example</span><span class="equation">A 0.40 ns pulse spread is 40% of a 1 ns bit interval at 1 Gbit/s and four bit intervals at 10 Gbit/s. This comparison does not predict BER.</span></li>
+          <li><span class="formula-label">Worked example</span><span class="equation">An event return after 12.0 µs at v<sub>g</sub> = 2.00 × 10⁸ m/s is 1200 m from the calibrated reference.</span></li>
+          <li><span class="formula-label">Worked example</span><span class="equation">Four wavelength channels at 10 Gbit/s each give 40 Gbit/s gross aggregate in the stated direction.</span></li>
         </ul>
         </section>
       </div>
@@ -111,6 +157,36 @@
         </table>
       </div>
       </section>
+      <section class="content-panel reference-table">
+        <h3>Constructed Link Specifications</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Item</th><th scope="col">Supplied value</th></tr></thead>
+          <tbody>
+          <tr><td>Fiber</td><td>3.0 km at 0.40 dB/km</td></tr>
+          <tr><td>Mated connector pairs</td><td>Two at 0.50 dB each</td></tr>
+          <tr><td>Splices</td><td>Three at 0.20 dB each</td></tr>
+          <tr><td>Transmitter level</td><td>−3.0 dBm</td></tr>
+          <tr><td>Receiver threshold</td><td>−12.0 dBm for the stated operating mode and performance target</td></tr>
+          <tr><td>Conditions</td><td>Fixed wavelength, direction and reference points; teaching values, not universal specifications</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+      <section class="content-panel reference-table">
+        <h3>Choose Evidence for the Question</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Question</th><th scope="col">Useful evidence and limit</th></tr></thead>
+          <tbody>
+          <tr><td>Enough power?</td><td>End-to-end power and a loss budget; a positive margin does not resolve every timing impairment.</td></tr>
+          <tr><td>Pulse overlap?</td><td>Timing and signal-quality evidence; more power does not undo dispersion.</td></tr>
+          <tr><td>Where did a change occur?</td><td>OTDR returned-light trace with suitable configuration and a baseline; dead zones can hide nearby events.</td></tr>
+          <tr><td>Is content protected?</td><td>Appropriate cryptographic and endpoint controls; a working optical link or WDM is not encryption.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
       </div>
     </section>
 
@@ -121,6 +197,8 @@
         <ul class="questions">
           <li>For a core index of 1.50 and cladding index of 1.47, calculate the critical angle. Decide whether incidence at 80° and at 75° meets the ideal total-internal-reflection condition. Draw the normal before comparing.</li>
           <li>Explain both total-internal-reflection conditions and why single-mode fiber still has timing limitations.</li>
+          <li>Extend only the fiber length from 3.0 km to 5.0 km. Keep the loss rate, connector pairs, splices, transmitter and threshold fixed. Calculate total loss, received power and margin, then explain the change.</li>
+          <li>Received power falls after maintenance. Choose an end-to-end or OTDR comparison, document matching conditions and state what it cannot establish.</li>
         </ul>
     </section>
 
