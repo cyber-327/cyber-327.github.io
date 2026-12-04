@@ -102,11 +102,13 @@ export class ImageReceiver {
   }
 }
 export function preset(size=16) {return Uint8Array.from({length:size*size},(_,i)=>{const x=i%size,y=Math.floor(i/size),dx=x-size/2+.5,dy=y-size/2+.5;return dx*dx+dy*dy<(size*.43)**2?((y>size*.56&&Math.abs(dx)<size*.22)?3:((Math.abs(dx)>size*.14&&Math.abs(dx)<size*.27&&y>size*.27&&y<size*.46)?1:2)):0;});}
-export function clueWave(rate=RATE) {
-  const letters=['10001/10010/10100/11000/10100/10010/10001','11111/10000/10000/11110/10000/10000/11111','10001/10001/01010/00100/00100/00100/00100'].map(s=>s.split('/'));
-  const cols=19,slot=Math.round(rate*.16),out=new Float32Array(cols*slot);
+const GLYPHS={A:'01110/10001/10001/11111/10001/10001/10001',E:'11111/10000/10000/11110/10000/10000/11111',I:'11111/00100/00100/00100/00100/00100/11111',K:'10001/10010/10100/11000/10100/10010/10001',L:'10000/10000/10000/10000/10000/10000/11111',M:'10001/11011/10101/10101/10001/10001/10001',N:'10001/11001/11001/10101/10011/10011/10001',O:'01110/10001/10001/10001/10001/10001/01110',R:'11110/10001/10001/11110/10100/10010/10001',S:'01111/10000/10000/01110/00001/00001/11110',T:'11111/00100/00100/00100/00100/00100/00100',V:'10001/10001/10001/10001/10001/01010/00100',W:'10001/10001/10001/10101/10101/11011/10001',Y:'10001/10001/01010/00100/00100/00100/00100'};
+export const glyphRows = word => [...word].map(c=>{if(!GLYPHS[c])throw Error('Unsupported sound-art letter.');return GLYPHS[c].split('/');});
+export function stegoWave(word,rate=RATE) {
+  const letters=glyphRows(word),cols=word.length*6+1,slot=Math.round(rate*.16),out=new Float32Array(cols*slot);
   letters.forEach((rows,l)=>{for(let x=0;x<5;x++)for(let y=0;y<7;y++)if(rows[y][x]==='1')for(let j=0;j<slot;j++){const ramp=Math.min(1,j/(rate*.004),(slot-j-1)/(rate*.004));out[((l*6)+x+1)*slot+j]+=.09*ramp*Math.sin(2*Math.PI*(1100+(6-y)*350)*j/rate);}});return out;
 }
+export const clueWave = (rate=RATE) => stegoWave('KEY',rate);
 // FFT powers for the recorded spectrogram (also used for supplied WAV files).
 export function spectrum(samples,start,n=2048) {
   const re=new Float64Array(n),im=new Float64Array(n);

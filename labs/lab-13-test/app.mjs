@@ -1,9 +1,10 @@
-import {RATE,F0,F1,PALETTE,textWave,decodeText,wavBytes,ImageReceiver,imagePackets,preset,clueWave,spectrum,ModemInput} from './codec.mjs';
+import {RATE,F0,F1,PALETTE,textWave,decodeText,wavBytes,ImageReceiver,imagePackets,preset,clueWave,spectrum,ModemInput} from './codec.mjs?v=1a14525487d5';
 const $=id=>document.getElementById(id);
 let context,workletReady=false,stream,node,input,mode=null,chunks=[],sampleCount=0,timeout,player;
 let engine,enginePromise,rxInstance=null,recordingRate=RATE,processing=false;
 let lastText,lastTextSamples,lastTextRate,textBackground,lastImageSamples,lastImageRate;
 let byteBackground,byteIndex=-1;
+let stegoSamples,stegoRate;
 let size=16,pixels=preset(size),color=1,cursor=0,received=null,imageRx=new ImageReceiver(),lastTransfer=null;
 let captureGeneration=0;
 const status=(text,error=false)=>{$('global-status').textContent=text;$('global-status').classList.toggle('error',error);};
@@ -29,6 +30,7 @@ function stopCapture(){
   clearTimeout(timeout);if(node){node.port.onmessage=null;node.disconnect();node=null;}if(input){input.disconnect();input=null;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
   const old=mode;mode=null;captureGeneration++;freeRx();
   $('text-record').disabled=false;$('text-decode').disabled=true;$('image-listen').disabled=!engine;$('image-stop').disabled=true;
+  $('stego-record').disabled=false;$('stego-stop').disabled=true;
   return old;
 }
 function modemInstance(){const p=engine.getDefaultParameters();p.sampleRateInp=RATE;p.sampleRateOut=RATE;return engine.init(p);}
@@ -42,7 +44,7 @@ async function startCapture(kind){
   stopPlayer();stopCapture();const generation=++captureGeneration,ctx=await audio();
   if(!navigator.mediaDevices?.getUserMedia)throw Error('Microphone access needs an HTTPS page or localhost and a supported browser.');
   if(kind==='image')await loadEngine();
-  if(!workletReady){await ctx.audioWorklet.addModule(new URL('./capture-worklet.js',import.meta.url));workletReady=true;}
+  if(!workletReady){await ctx.audioWorklet.addModule(new URL('./capture-worklet.js?v=306ed3f7d0a7',import.meta.url));workletReady=true;}
   const media=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
   if(generation!==captureGeneration){media.getTracks().forEach(t=>t.stop());return;}
   stream=media;chunks=[];sampleCount=0;mode=kind;recordingRate=ctx.sampleRate;
@@ -55,6 +57,7 @@ async function startCapture(kind){
     let peak=0;for(const v of data)peak=Math.max(peak,Math.abs(v));
     const elapsed=(sampleCount/recordingRate).toFixed(1);
     if(kind==='text')$('text-rx-status').textContent=`Recording ${elapsed} s · microphone ${peak>.002?'detects sound':'is quiet'}. After the tones end, select Stop & decode.`;
+    if(kind==='stego')$('stego-status').textContent=`Recording ${elapsed} s · microphone ${peak>.002?'detects sound':'is quiet'}. After playback, select Stop & reveal spectrogram.`;
     if(kind==='image'){
       try{for(const normalized of resampler.push(data)){if(mode!=='image')break;const decoded=engine.decode(rxInstance,new Int8Array(normalized.buffer));if(decoded?.length)handleImagePacket(new TextDecoder().decode(decoded),true);}}
       catch(err){finishImageCapture();status('Image decoder stopped: '+err.message,true);}
@@ -62,11 +65,15 @@ async function startCapture(kind){
   };
   input.connect(node);node.connect(ctx.destination);
   $('text-record').disabled=true;$('image-listen').disabled=true;$('text-decode').disabled=kind!=='text';$('image-stop').disabled=kind!=='image';
+  $('stego-record').disabled=true;$('stego-stop').disabled=kind!=='stego';
   if(kind==='image')$('image-rx-status').textContent='Listening for image packets…';
-  else $('text-rx-status').textContent='Recording. Ask the sender to press Send.';
+  else if(kind==='text')$('text-rx-status').textContent='Recording. Ask the sender to press Send.';
+  else $('stego-status').textContent='Recording. Ask the sender to play transmission A or B.';
   status('Microphone is on. Take turns with nearby teams.');
-  timeout=setTimeout(()=>{if(mode==='text')finishTextCapture();else finishImageCapture();},kind==='text'?20000:90000);
+  timeout=setTimeout(()=>{if(mode==='text')finishTextCapture();else if(mode==='stego')finishStegoCapture();else finishImageCapture();},kind==='image'?90000:20000);
 }
+function showStego(samples,rate,origin){stegoSamples=samples;stegoRate=rate;$('stego-view').hidden=false;drawSpectrogram($('stego-spec'),samples,rate);$('stego-save').disabled=false;$('stego-caption').textContent=`${origin} · ${(samples.length/rate).toFixed(1)} seconds. Read the hidden message from these measured frequencies.`;$('stego-status').textContent='Spectrogram ready. Save a screenshot and record the message in your report.';}
+function finishStegoCapture(){if(mode!=='stego')return;const a=join(chunks),r=recordingRate;stopCapture();showStego(a,r,'Live microphone recording');status('Microphone stopped. Spectrogram uses your actual recording.');}
 function finishTextCapture(){
   if(mode!=='text')return;const a=join(chunks),r=recordingRate;stopCapture();showText(a,r,'Microphone recording');
 }
@@ -108,7 +115,7 @@ function showText(samples,rate,origin){
   $('text-result').textContent=lastText.ok?lastText.text:(lastText.cells.length?'Check failed — do not accept this message':'No complete packet');
   $('check-result').textContent=lastText.ok?'CRC-8 passed. Inspect the measured decisions below.':'No accepted message. You can still replay or save this recording.';
   drawSpectrogram($('text-spec'),samples,rate);textBackground=$('text-spec').getContext('2d').getImageData(0,0,960,280);
-  $('sync-explanation').textContent=lastText.cells.length?`The receiver found the start marker at ${lastText.syncTime.toFixed(2)} s. Data begins at ${lastText.syncEnd.toFixed(2)} s. The first byte gives the message length; the last byte checks the packet.`:'The receiver could not locate a complete frame. Start recording before the sender begins and stop after all tones finish.';
+  $('sync-explanation').textContent=lastText.cells.length?`Start marker found at ${lastText.syncTime.toFixed(2)} s. The length byte begins at ${lastText.syncEnd.toFixed(2)} s (packet bit 33); the first character begins at ${(lastText.syncEnd+.64).toFixed(2)} s (packet bit 41). The final byte checks the packet.`:'The receiver could not locate a complete frame. Start recording before the sender begins and stop after all tones finish.';
   $('bit-slider').max=Math.max(0,lastText.cells.length-1);$('bit-slider').value=0;
   for(const id of ['bit-slider','previous-bit','next-bit','reveal-bit'])$(id).disabled=!lastText.cells.length;
   updateBit();status('Receiver analysis ready. Measurements come from the selected recording.');
@@ -117,7 +124,7 @@ function updateBit(){
   const idx=+$('bit-slider').value,c=lastText?.cells[idx];if(!c){$('byte-bits').replaceChildren();$('byte-value').textContent='No decoded byte.';return;}
   const total=c.lo+c.hi+1e-12;$('low-meter').value=c.lo/total;$('high-meter').value=c.hi/total;
   $('power-values').textContent=`Normalized tone energy: 1200 Hz ${(100*c.lo/total).toFixed(1)}% · 2200 Hz ${(100*c.hi/total).toFixed(1)}%. These percentages compare the two measured tones, not a probability of correctness.`;
-  $('bit-title').textContent=`Bit ${idx+1} · ${c.time.toFixed(2)}–${(c.time+.08).toFixed(2)} s`;
+  $('bit-title').textContent=`Packet bit ${idx+33} · ${c.time.toFixed(2)}–${(c.time+.08).toFixed(2)} s`;
   $('bit-decision').textContent='Make your prediction first.';
   const bi=Math.floor(idx/8),len=lastText.bytes[0],byte=lastText.bytes[bi],isText=bi>0&&bi<=len;
   $('byte-role').textContent=bi===0?'Length byte':isText?`Message character ${bi} of ${len}`:'CRC-8 check byte';
@@ -165,10 +172,12 @@ async function decodeImageFile(file){
 }
 function clearReceived(){const c=$('received-image').getContext('2d');c.fillStyle='#122238';c.fillRect(0,0,384,384);}
 
-bind('stop-all',()=>{if(mode==='text')finishTextCapture();else if(mode==='image')finishImageCapture();else stopCapture();stopPlayer();status('Audio and microphone stopped.');});
+bind('stop-all',()=>{if(mode==='text')finishTextCapture();else if(mode==='image')finishImageCapture();else if(mode==='stego')finishStegoCapture();else stopCapture();stopPlayer();status('Audio and microphone stopped.');});
 bind('clue-play',async()=>{stopCapture();await play(clueWave(),RATE);});
 bind('clue-reveal',()=>{$('clue-view').hidden=false;drawSpectrogram($('clue-spec'),clueWave(),RATE);$('clue-caption').textContent='Recovered recording · time left to right; frequency bottom to top. What do the bright segments reveal?';});
-$('clue-file').addEventListener('change',guarded(async e=>{if(!e.target.files[0])return;const {samples,rate}=await readAudio(e.target.files[0]);$('clue-view').hidden=false;drawSpectrogram($('clue-spec'),samples,rate);$('clue-caption').textContent='Spectrogram of your selected audio file.';e.target.value='';}));
+for(const letter of ['a','b'])bind(`stego-${letter}`,async()=>{stopCapture();const response=await fetch(new URL(`samples/transmission-${letter}.wav`,import.meta.url));if(!response.ok)throw Error('Transmission audio could not load. Reload the page and retry.');const ctx=await audio(),b=await ctx.decodeAudioData(await response.arrayBuffer());await play(b.getChannelData(0),b.sampleRate);});
+bind('stego-record',()=>startCapture('stego'));bind('stego-stop',finishStegoCapture);bind('stego-save',()=>saveWave(stegoSamples,stegoRate,'received-hidden-message.wav'));
+$('stego-file').addEventListener('change',guarded(async e=>{if(!e.target.files[0])return;stopCapture();stopPlayer();const {samples,rate}=await readAudio(e.target.files[0]);showStego(samples,rate,'File analysis (supplied audio)');e.target.value='';}));
 bind('text-send',async()=>{stopCapture();const a=textWave($('message').value);$('text-tx-status').textContent=`${(a.length/RATE).toFixed(1)} seconds · 1200/2200 Hz · 80 ms per bit.`;await play(a,RATE);});
 bind('text-save',()=>saveWave(textWave($('message').value),RATE,'text-transmission.wav'));
 bind('text-record',()=>startCapture('text'));bind('text-decode',()=>finishTextCapture());
@@ -190,7 +199,7 @@ bind('image-listen',()=>{received=null;clearReceived();$('received-png').disable
 $('image-audio-file').addEventListener('change',guarded(async e=>{if(e.target.files[0])await decodeImageFile(e.target.files[0]);e.target.value='';}));
 bind('received-png',()=>{if(received)png($('received-image'),'received-image.png');});bind('image-rx-wav',()=>saveWave(lastImageSamples,lastImageRate,'received-image.wav'));
 bind('print-report',()=>window.print());
-bind('reset-session',()=>{stopCapture();stopPlayer();lastText=null;lastTextSamples=null;lastImageSamples=null;received=null;imageRx=new ImageReceiver();$('walkthrough').hidden=true;clearReceived();$('received-png').disabled=true;$('image-rx-wav').disabled=true;$('text-rx-status').textContent='No recording yet.';$('image-rx-status').textContent='No image received yet.';$('image-spec').getContext('2d').clearRect(0,0,640,240);status('Receiver session reset. Your drawing is preserved.');});
+bind('reset-session',()=>{stopCapture();stopPlayer();lastText=null;lastTextSamples=null;lastImageSamples=null;stegoSamples=null;received=null;imageRx=new ImageReceiver();$('walkthrough').hidden=true;$('stego-view').hidden=true;$('stego-save').disabled=true;$('stego-status').textContent='No recording yet.';clearReceived();$('received-png').disabled=true;$('image-rx-wav').disabled=true;$('text-rx-status').textContent='No recording yet.';$('image-rx-status').textContent='No image received yet.';$('image-spec').getContext('2d').clearRect(0,0,640,240);status('Receiver session reset. Your drawing is preserved.');});
 window.addEventListener('pagehide',()=>{stopCapture();stopPlayer();});
 changed();clearReceived();
 loadEngine().then(()=>{for(const id of ['image-send','image-wav','image-listen'])$(id).disabled=false;changed();}).catch(e=>{$('image-tx-status').textContent=e.message;status('Text and clue activities are available; the image modem failed to load.',true);});
