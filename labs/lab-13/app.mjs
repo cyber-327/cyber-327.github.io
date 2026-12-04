@@ -5,7 +5,7 @@ let engine,enginePromise,rxInstance=null,recordingRate=RATE,processing=false;
 let lastText,lastTextSamples,lastTextRate,textBackground,lastImageSamples,lastImageRate;
 let byteBackground,byteIndex=-1;
 let stegoSamples,stegoRate;
-let size=16,pixels=preset(size),color=1,cursor=0,received=null,imageRx=new ImageReceiver(),lastTransfer=null;
+let size=16,pixels=new Uint8Array(size*size),color=1,cursor=0,received=null,imageRx=new ImageReceiver(),lastTransfer=null;
 let captureGeneration=0;
 const status=(text,error=false)=>{$('global-status').textContent=text;$('global-status').classList.toggle('error',error);};
 const guarded=fn=>async e=>{try{await fn(e);}catch(err){console.error(err);status(err.message||String(err),true);}};

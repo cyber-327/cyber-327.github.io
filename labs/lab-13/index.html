@@ -3,34 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lab 13 - CYBER 327 course material">
-  <title>Lab 13 | CYBER 327</title>
+  <title>Lab 13 · The Last Transmission · CYBER 327</title>
   <link rel="stylesheet" href="../../theme.css">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="sound.css?v=c2eae5fefb89">
+  <script src="vendor/ggwave.js?v=d5fdb0a11b39" defer></script>
+  <script type="module" src="app.mjs?v=396ee4f47896"></script>
+  <script type="module" src="title.mjs?v=2e0a3208fd1f"></script>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav shell nav-shell" aria-label="Main navigation">
-      <a class="brand" href="../../">CYBER 327</a>
-      <div class="nav-links">
-        <a href="../../syllabus/">Syllabus</a>
-        <a href="../../weeks/">Weekly Guides</a>
-        <a href="../../labs/">Labs</a>
-        <a href="../../excellence/">Excellence</a>
-      </div>
-    </nav>
-  </header>
-  <main class="shell content-shell">
-    <p class="eyebrow">Scheduled Content</p>
-    <section class="page-intro locked-page">
-      <p class="kicker">Lab 13 &middot; Week 14</p>
-      <h1>Not Yet Available</h1>
-      <p class="body">Release pending instructor approval. The instructor may release it earlier.</p>
-      <a class="button" href="../">Return to all labs</a>
-    </section>
-  </main>
-  <footer class="site-footer shell">
-    <p>CYBER 327: Digital Communications with cybersecurity applications.</p>
-  </footer>
+<a class="skip-link" href="#main">Skip to lab</a>
+<header class="sound-header"><a href="../../">CYBER 327</a><span>Digital Communications / Lab 13</span><button id="stop-all" class="secondary">Stop audio &amp; microphone</button></header>
+<main id="main" class="sound-main">
+  <section class="hero sound-hero">
+    <p class="eyebrow">THE FINAL LAB / SOUND AS A COMMUNICATION CHANNEL</p>
+    <h1 aria-label="The Last Transmission.">The Last<br><span class="transmission-word" aria-hidden="true"><em id="title-word" lang="en">Transmission.</em><canvas id="title-spectrum" width="1100" height="150" aria-hidden="true"></canvas></span></h1>
+    <button id="title-pause" class="secondary title-pause" aria-pressed="false">Pause title animation</button>
+    <div class="lede md-copy"><p>Find messages hidden in sound.</p></div>
+    <p class="requirements"><strong>Equipment:</strong> 2 phones, 2 laptops, or 1 phone + 1 laptop</p>
+  </section>
+  <div id="report-download" class="controls"><a class="button-link" href="lab-13-report.docx" download>Download Lab 13 report</a></div>
+  <nav class="steps" aria-label="Lab steps"><a href="#setup">01 / Set up</a><a href="#clue">02 / Audio steganography</a><a href="#text">03 / Inside the receiver</a><a href="#image">04 / Image mission</a><a href="#submit">05 / Report</a></nav>
+  <p id="global-status" role="status" aria-live="polite">Audio stays on your device. Microphone access starts only when you select Record or Listen.</p>
+
+  <section id="setup" class="lab-section">
+    <div class="section-title"><span class="step-number">01</span><div><p class="eyebrow">SETUP</p><h2>Build a link, without a cable.</h2></div></div>
+    <div class="two-col"><div><div class="md-copy"><ol><li>Open this page on two devices: 2 phones, 2 laptops, or 1 phone + 1 laptop. Use one as the sender and the other as the receiver.</li><li>Use the built-in speaker and microphone. Start about 50 cm apart at a comfortable volume.</li><li>On the receiver, start recording <strong>before</strong> the sender presses Send. Allow microphone access when asked.</li><li>Take turns with nearby teams. Stop other audio, keep the page visible, and keep the phone awake.</li></ol></div></div><aside class="note"><h3>Everyone has a role</h3><div class="md-copy"><p>Rotate the sender, receiver, designer and recorder roles. Teams need only one working link.</p></div><div class="md-copy"><p>The page loads through the internet; your live message travels through <strong>sound</strong>. No message or microphone recording is uploaded by this tool.</p></div></aside></div>
+    <details><summary>Audio not working?</summary><div class="md-copy"><p>Check the selected input/output in your device settings. Allow the microphone for this HTTPS site. Move closer, try a moderate volume, and transmit in a quiet moment. If needed, swap sender and receiver or try a different browser. Use the supplied WAV files below for equal participation in the analysis; identify that route in your submission.</p></div></details>
+  </section>
+
+  <section id="clue" class="lab-section">
+    <div class="section-title"><span class="step-number">02</span><div><p class="eyebrow">AUDIO STEGANOGRAPHY</p><h2>A message hidden in plain <del>sight</del> sound.</h2></div></div>
+    <div class="md-copy"><p>These sounds hide a visual message in their frequency pattern. This is a simple audio steganography demonstration: the message becomes apparent when you know how to look. It is not encrypted, and the sounds are not intended to pass unnoticed as ordinary speech or music.</p></div>
+    <h3>Practice: Learn where to look</h3><div class="md-copy"><p>Listen first. Can you identify the message by ear? Then reveal its spectrogram: time runs left to right, frequency runs bottom to top, and brighter color means stronger sound.</p></div>
+    <div class="controls"><button id="clue-play">Play practice audio</button><button id="clue-reveal" class="secondary">Reveal practice spectrogram</button></div>
+    <div id="clue-view" hidden><canvas id="clue-spec" width="960" height="300" role="img" aria-label="Spectrogram of the selected sound; frequency and time axes are labeled"></canvas><p id="clue-caption" class="caption"></p></div>
+    <h3>Recover the transmissions</h3>
+    <div class="md-copy"><ol><li>The receiver selects <strong>Start recording</strong> before the sender plays Transmission A.</li><li>After the sound finishes, select <strong>Stop &amp; reveal spectrogram</strong>. Read the hidden message and save a screenshot.</li><li>Replay the steps for Transmission B. Swap roles if your devices support it. Record both results in the report.</li></ol></div>
+    <div class="two-col"><div class="work-panel"><h3>Sender</h3><div class="md-copy"><p>Confirm the receiver is recording before playback.</p></div><div class="controls"><button id="stego-a">Play transmission A</button><button id="stego-b">Play transmission B</button></div><div class="caption md-copy"><p>Use a comfortable volume, start about 50 cm apart.</p></div></div>
+    <div class="work-panel"><h3>Receiver</h3><div class="controls"><button id="stego-record">Start recording</button><button id="stego-stop" class="secondary" disabled>Stop &amp; reveal spectrogram</button><button id="stego-save" class="secondary" disabled>Save received WAV</button></div><p id="stego-status" role="status">No recording yet. The displayed plot will come from your microphone.</p><details><summary>Having trouble? Inspect a supplied audio file</summary><div class="md-copy"><p>Ask thge instructor if live recovery is unreliable. Load it here and analyze.</p></div><label class="file-button">Inspect supplied audio<input id="stego-file" type="file" accept="audio/*"></label></details></div></div>
+    <div id="stego-view" hidden><canvas id="stego-spec" width="960" height="300" role="img" aria-label="Spectrogram measured from the received recording or supplied audio file"></canvas><p id="stego-caption" class="caption"></p></div>
+
+  </section>
+
+  <section id="text" class="lab-section">
+    <div class="section-title"><span class="step-number">03</span><div><p class="eyebrow">SIMPLE AUDIO TRANSMISSION</p><h2>Look inside the receiver.</h2></div></div>
+    <div class="md-copy"><p>Send a short message using binary frequency-shift keying (FSK). A <strong>1200 Hz tone represents 0</strong>; a <strong>2200 Hz tone represents 1</strong>. Each bit lasts 80 ms. The receiver measures the two tones to decide which bit arrived.</p></div>
+    <div class="two-col"><div class="work-panel"><h3>Sender</h3><label for="message">Your message · 1–8 basic characters</label><input id="message" type="text" maxlength="8" value="HELLO" autocomplete="off" spellcheck="false"><div class="controls"><button id="text-send">Send text</button><button id="text-save" class="secondary">Save outgoing WAV</button></div><p id="text-tx-status" class="caption">The packet includes a timing pattern, a start marker, length, message bytes and an error check.</p></div>
+    <div class="work-panel"><h3>Receiver</h3><div class="md-copy"><p>Record before Send. When the tones finish, stop and decode.</p></div><div class="controls"><button id="text-record">Record text</button><button id="text-decode" class="secondary" disabled>Stop &amp; decode</button><label class="file-button">Decode a WAV<input id="text-file" type="file" accept="audio/*"></label></div><p id="text-rx-status" role="status">No recording yet.</p><a href="samples/text-practice.wav" download>Download a practice transmission</a></div></div>
+    <div id="walkthrough" hidden>
+      <div class="result-banner"><span>RECOVERED MESSAGE</span><strong id="text-result"></strong><p id="check-result"></p></div>
+      <div class="pipeline" aria-label="Receiver stages"><span>1 / Record sound</span><span>2 / Find timing &amp; start</span><span>3 / Compare tones</span><span>4 / Group bits</span><span>5 / Read characters</span></div>
+      <p id="sync-explanation"></p>
+      <details id="packet-guide"><summary>What are the bits before the first analyzed bit?</summary>
+        <div class="packet-map" aria-label="Text packet structure"><span>Timing / 16 bits</span><span>Start marker / 16 bits</span><span>Length / 8 bits</span><span>Message / 8 bits per character</span><span>Error check / 8 bits</span></div>
+        <div class="md-copy"><p><strong>Timing pattern:</strong> the packet begins with <code>1010101010101010</code>. The regular tone changes illustrate the 80 ms bit intervals.</p></div>
+        <div class="md-copy"><p><strong>Start marker:</strong> the next 16 bits are the agreed pattern <code>1101110110101010</code>. This receiver tests timing alignments and searches for that marker to locate the data.</p></div>
+        <div class="md-copy"><p><strong>First analyzed bit:</strong> the slider begins at <strong>packet bit 33</strong>, the first bit of the length byte. The first character begins at <strong>packet bit 41</strong>. The timing pattern and marker are overhead, not letters to convert into ASCII.</p></div>
+        <div class="md-copy"><p><strong>Length, message, check:</strong> read the number of characters, group the message bits into 8-bit character codes, then compare the CRC-8 error check. The check can detect errors; this simple modem does not repair them.</p></div>
+        <div class="md-copy"><p>The highlighted interval lasts 80 ms. The receiver averages tone measurements from its middle to reduce boundary effects. CRC-8 is calculated from the length and message bytes using polynomial 0x07; a passing check does not guarantee that every possible error is detectable.</p></div>
+      </details>
+      <div class="canvas-scroll"><canvas id="text-spec" width="960" height="280" role="img" aria-label="Received sound spectrogram with selected bit interval highlighted"></canvas></div>
+      <div class="controls"><button id="previous-bit" class="secondary">Previous bit</button><button id="next-bit">Next bit</button><label for="bit-slider">Inspect a bit</label><input id="bit-slider" type="range" min="0" max="1" value="0"><button id="replay-capture" class="secondary">Replay recording</button><button id="save-capture" class="secondary">Save received WAV</button></div>
+      <div class="caption md-copy"><p>Selected byte, enlarged: each outlined interval carries one bit. Time on this view starts at the beginning of this byte.</p></div><canvas id="byte-spec" width="960" height="210" role="img" aria-label="Enlarged spectrogram of the selected byte with its eight bit intervals"></canvas>
+      <div class="two-col"><div class="work-panel"><h3 id="bit-title">Tone decision</h3><div class="md-copy"><p>The green box shows the receiver's decision for the selected bit. Compare the measured tone strengths below.</p></div><div class="tone-choices" role="group" aria-label="Detected bit"><div class="tone-choice"><div id="tone-zero" class="tone-box" role="img" aria-label="Bit 0, not selected">0</div><span>1200 Hz</span></div><div class="tone-choice"><div id="tone-one" class="tone-box" role="img" aria-label="Bit 1, not selected">1</div><span>2200 Hz</span></div></div><p id="power-values" class="caption"></p><p id="bit-decision" aria-live="polite"></p></div><div class="work-panel"><h3>Bits become information</h3><p id="byte-role"></p><div id="byte-bits" class="bit-boxes"></div><p id="byte-value"></p><div class="caption md-copy"><p>The highlighted box is the selected received bit. Message bytes use basic ASCII. The length and check bytes have different jobs.</p></div></div></div>
+      <div class="question md-copy"><p>Inspect at least one complete character. Explain how sound became bits, and how those bits became that character.</p></div>
+    </div>
+  </section>
+
+  <section id="image" class="lab-section">
+    <div class="section-title"><span class="step-number">04</span><div><p class="eyebrow">FINAL MISSION</p><h2>Deliver something worth seeing.</h2></div></div>
+    <div class="md-copy"><p>We will now use sound to send a drawing. We will utilize a different modulation method uses multiple tones and adds error correction. The same principles still apply: measure frequencies, recover data, then interpret the data. Here, the recovered data describes pixels. I recommend using a phone to be the sender.</p></div>
+    <details><summary>Learn more about the difference</summary><div class="md-copy"><p>Our text modem (modulator-demodulator) chooses between two tones to recover one bit at a time. This image modem, ggwave, sends six tones together; each tone represents four bits within its frequency group. It also adds Reed–Solomon redundancy so the receiver can correct some errors. Image packets are reassembled and checked before the picture is accepted. The view below shows the received sound and packet progress, rather than presenting the simple two-tone walkthrough as this modem's internal operation.</p></div><div class="md-copy"><p><a href="https://github.com/ggerganov/ggwave#technical-details">Read the modem description</a> · <a href="vendor/LICENSE-ggwave.txt">Open-source license</a></p></div></details>
+    <div id="image-mission-steps" class="md-copy"><ol><li>Send a drawing within your team. Compare the original and recovered images.</li><li>Receive a drawing from another team, then ask the sender to reveal the original and compare.</li></ol>
+<p>Retry missing packets by sending the same image again; avoid editing the drawing between attempts.</p></div>
+    <div class="two-col"><div class="work-panel"><h3>Sender / create your image</h3><label for="image-size">Drawing size</label><select id="image-size"><option value="8">8 × 8 · quick icon</option><option value="16" selected>16 × 16 · start here</option><option value="24">24 × 24 · more detail</option><option value="32">32 × 32 · longest transmission</option></select><div id="palette" class="palette" role="group" aria-label="Drawing colors"></div><canvas id="drawing" width="384" height="384" tabindex="0" role="application" aria-label="Pixel editor. Arrow keys move the cursor; Space paints using the selected color."></canvas><div class="caption md-copy"><p>Draw with a finger or pointer. Keyboard: arrows move; Space paints. Four colors keep the transmission small.</p></div><div class="controls"><button id="preset" class="secondary">Example icon</button><button id="clear-image" class="secondary">Clear</button><label class="file-button">Import image<input id="image-file" type="file" accept="image/*"></label></div><div class="caption md-copy"><p>Imported pictures are resized and converted to these four colors. The preview is exactly what will be sent.</p></div><div class="controls"><button id="image-send" disabled>Send image</button><button id="image-wav" class="secondary" disabled>Save outgoing WAV</button><button id="image-png" class="secondary">Save drawing PNG</button></div><p id="image-tx-status" role="status">Loading image modem…</p></div>
+    <div class="work-panel"><h3>Receiver / recover the image</h3><div class="md-copy"><p>Select Listen, then ask the sender to transmit. Keep listening through all packets. Reception stops when the full image passes its check.</p></div><div class="controls"><button id="image-listen" disabled>Listen for image</button><button id="image-stop" class="secondary" disabled>Stop listening</button><label class="file-button">Decode an image WAV<input id="image-audio-file" type="file" accept="audio/*"></label></div><p id="image-rx-status" role="status">No image received yet.</p><canvas id="received-image" width="384" height="384" role="img" aria-label="Received image; blank until a complete checked image arrives"></canvas><div class="controls"><button id="received-png" class="secondary" disabled>Save received PNG</button><button id="image-rx-wav" class="secondary" disabled>Save received WAV</button></div><canvas id="image-spec" width="640" height="240" role="img" aria-label="Spectrogram of the image transmission recording"></canvas><p id="image-spec-caption" class="caption">The received spectrogram will appear after recording stops.</p><a href="samples/image-practice.wav" download>Download a practice image transmission</a></div></div>
+    <div class="note md-copy"><p>A detailed image can take tens of seconds. Transmission time is shown when the waveform is prepared. Use 16 × 16 for your first attempt. If reception fails, move closer, take turns with nearby teams, or swap devices.</p></div>
+  </section>
+
+  <section id="submit" class="lab-section">
+    <div class="section-title"><span class="step-number">05</span><div><p class="eyebrow">DOCUMENTATION</p><h2>Return and Report</h2></div></div>
+    <div class="md-copy"><p>Each student should completes the report and submits a PDF through Learning Suite.</p></div>
+    <h3>Why This Lab Matters</h3>
+    <div id="why-this-lab-matters" class="md-copy"><p>This lab puts the semester's communication principles to work: a sender represents information in a signal, a physical channel carries it, and a receiver measures and interprets what arrives. You followed that process from sound frequencies to bits, characters, and pixels.</p>
+<p>Steganography, modulation, and encryption serve different purposes. A hidden message may be visible once you know how to inspect the signal; successful transmission alone does not make the content secret. The acoustic link also shows that devices can exchange information without a network connection.</p></div>
+    <div class="controls"><button id="print-report" class="secondary">Print / save this page as PDF</button><button id="reset-session" class="secondary">Reset receiver session</button></div>
+  </section>
+  <footer class="sound-footer"><div class="md-copy"><p>CYBER 327 · Digital Communications · Lab 13</p></div><div class="md-copy"><p>Microphone recordings and images remain in this browser unless you save them. No accounts or message server.</p></div></footer>
+</main>
+<noscript>This lab requires JavaScript for audio generation, reception and visualization.</noscript>
 </body>
 </html>
