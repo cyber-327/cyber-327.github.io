@@ -117,15 +117,17 @@ function showText(samples,rate,origin){
   drawSpectrogram($('text-spec'),samples,rate);textBackground=$('text-spec').getContext('2d').getImageData(0,0,960,280);
   $('sync-explanation').textContent=lastText.cells.length?`Start marker found at ${lastText.syncTime.toFixed(2)} s. The length byte begins at ${lastText.syncEnd.toFixed(2)} s (packet bit 33); the first character begins at ${(lastText.syncEnd+.64).toFixed(2)} s (packet bit 41). The final byte checks the packet.`:'The receiver could not locate a complete frame. Start recording before the sender begins and stop after all tones finish.';
   $('bit-slider').max=Math.max(0,lastText.cells.length-1);$('bit-slider').value=0;
-  for(const id of ['bit-slider','previous-bit','next-bit','reveal-bit'])$(id).disabled=!lastText.cells.length;
+  for(const id of ['bit-slider','previous-bit','next-bit'])$(id).disabled=!lastText.cells.length;
   updateBit();status('Receiver analysis ready. Measurements come from the selected recording.');
 }
 function updateBit(){
-  const idx=+$('bit-slider').value,c=lastText?.cells[idx];if(!c){$('byte-bits').replaceChildren();$('byte-value').textContent='No decoded byte.';return;}
-  const total=c.lo+c.hi+1e-12;$('low-meter').value=c.lo/total;$('high-meter').value=c.hi/total;
+  const idx=+$('bit-slider').value,c=lastText?.cells[idx];
+  for(const [i,id] of ['tone-zero','tone-one'].entries()){$(id).classList.toggle('is-active',!!c&&c.bit===i);$(id).setAttribute('aria-label',`Bit ${i}, ${c&&c.bit===i?'selected':'not selected'}`);}
+  if(!c){$('byte-bits').replaceChildren();$('byte-value').textContent='No decoded byte.';$('power-values').textContent='';$('bit-decision').textContent='No bit decision available.';return;}
+  const total=c.lo+c.hi+1e-12;
   $('power-values').textContent=`Normalized tone energy: 1200 Hz ${(100*c.lo/total).toFixed(1)}% · 2200 Hz ${(100*c.hi/total).toFixed(1)}%. These percentages compare the two measured tones, not a probability of correctness.`;
   $('bit-title').textContent=`Packet bit ${idx+33} · ${c.time.toFixed(2)}–${(c.time+.08).toFixed(2)} s`;
-  $('bit-decision').textContent='Make your prediction first.';
+  $('bit-decision').textContent=`Receiver chose ${c.bit}: the ${c.bit?F1:F0} Hz tone was stronger.${c.confidence<.4?' The tone comparison is weak; this decision is uncertain.':''}`;
   const bi=Math.floor(idx/8),len=lastText.bytes[0],byte=lastText.bytes[bi],isText=bi>0&&bi<=len;
   $('byte-role').textContent=bi===0?'Length byte':isText?`Message character ${bi} of ${len}`:'CRC-8 check byte';
   $('byte-bits').replaceChildren(...Array.from({length:8},(_,j)=>{const el=document.createElement('span');el.textContent=lastText.cells[bi*8+j].bit;el.classList.toggle('selected',j===idx%8);return el;}));
@@ -185,7 +187,6 @@ $('text-file').addEventListener('change',guarded(async e=>{if(!e.target.files[0]
 $('bit-slider').addEventListener('input',updateBit);
 bind('next-bit',()=>{$('bit-slider').value=Math.min(+$('bit-slider').max,+$('bit-slider').value+1);updateBit();});
 bind('previous-bit',()=>{$('bit-slider').value=Math.max(0,+$('bit-slider').value-1);updateBit();});
-bind('reveal-bit',()=>{const c=lastText?.cells[+$('bit-slider').value];if(c)$('bit-decision').textContent=`Receiver chose ${c.bit}: the ${c.bit?F1:F0} Hz tone was stronger.${c.confidence<.4?' The tone comparison is weak; this decision is uncertain.':''}`;});
 bind('replay-capture',()=>play(lastTextSamples,lastTextRate));bind('save-capture',()=>saveWave(lastTextSamples,lastTextRate,'received-text.wav'));
 PALETTE.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c;b.title=['Cream','Navy','Teal','Orange'][i];b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(i===color));b.onclick=()=>{color=i;[...$('palette').children].forEach((p,j)=>p.setAttribute('aria-pressed',String(j===i)));};$('palette').append(b);});
 $('drawing').addEventListener('pointerdown',e=>{$('drawing').setPointerCapture(e.pointerId);paintAt(e);});
