@@ -29,7 +29,7 @@
 
     <aside class="callout rolling-guide-note">
       <p class="eyebrow">Rolling Weekly Guide</p>
-      <h2>Updated through Lecture 37.</h2>
+      <h2>This week&#x27;s lecture material is complete.</h2>
     </aside>
 
     <div class="lesson-stack">
@@ -90,6 +90,36 @@
         </section>
       </div>
     </article>
+    <article class="lesson">
+      <div class="lesson-heading">
+        <p class="lesson-number">Lecture 38 / Fri</p>
+        <h2>Fiber Security, Media Comparison, and Last Lab Setup</h2>
+        <p class="meta">December 4, 2026</p>
+        <a class="button" href="../../assets/slides/lecture-38-slides.pptx" download>Lecture 38 slides (.pptx)</a>
+      </div>
+      <div class="topic-columns">
+        <section>
+          <h3>Digital Communications Foundations</h3>
+        <ul>
+          <li>Electrical-current coupling compared with light guided in an optical strand.</li>
+          <li>Optical access at transceivers, patch panels and splice enclosures.</li>
+          <li>Splitting optical power and the continuing receiver’s margin.</li>
+          <li>Bends, tapers and changes in field confinement.</li>
+          <li>Received-power monitoring, end-to-end loss tests and OTDR evidence.</li>
+          <li>Physical route diversity and shared failure points.</li>
+        </ul>
+        </section>
+        <section class="accent-panel">
+          <h3>Cybersecurity Connection</h3>
+        <ul>
+          <li>Explain fiber’s security advantages through the physical coupling paths it removes.</li>
+          <li>Distinguish optical collection from decoded data and decrypted content.</li>
+          <li>Examine Bradley et al. (2024) as a measured optical-extraction case.</li>
+          <li>Match access controls, monitoring, authenticated encryption and diverse routes to specific risks.</li>
+        </ul>
+        </section>
+      </div>
+    </article>
     </div>
 
     <section class="study-materials">
@@ -113,6 +143,12 @@
           <div><dt>OTDR</dt><dd>Optical time-domain reflectometer: sends a pulse and measures returned light versus time to investigate events along a fiber.</dd></div>
           <div><dt>dead zone</dt><dd>Region after a reflective event where the OTDR cannot resolve a further event or measure its loss to the stated criterion.</dd></div>
           <div><dt>WDM</dt><dd>Wavelength-division multiplexing: different optical wavelength channels share one fiber.</dd></div>
+          <div><dt>inductive pickup</dt><dd>A changing magnetic field from electrical signal current can induce a voltage in a nearby loop.</dd></div>
+          <div><dt>optical splitter</dt><dd>A component that divides incoming optical power among output paths.</dd></div>
+          <div><dt>taper</dt><dd>A section of fiber whose diameter gradually narrows and widens, changing optical field confinement.</dd></div>
+          <div><dt>baseline</dt><dd>Saved measurements and connection records for comparison under matched conditions.</dd></div>
+          <div><dt>authenticated encryption</dt><dd>Protection for content confidentiality and detection of unauthorized changes, dependent on sound protocols, endpoints and key management.</dd></div>
+          <div><dt>route diversity</dt><dd>Separate physical paths intended to reduce the chance that one incident interrupts every connection.</dd></div>
         </dl>
         </section>
         <section class="content-panel formula-panel">
@@ -134,6 +170,11 @@
           <li><span class="formula-label">Worked example</span><span class="equation">A 0.40 ns pulse spread is 40% of a 1 ns bit interval at 1 Gbit/s and four bit intervals at 10 Gbit/s. This comparison does not predict BER.</span></li>
           <li><span class="formula-label">Worked example</span><span class="equation">An event return after 12.0 µs at v<sub>g</sub> = 2.00 × 10⁸ m/s is 1200 m from the calibrated reference.</span></li>
           <li><span class="formula-label">Worked example</span><span class="equation">Four wavelength channels at 10 Gbit/s each give 40 Gbit/s gross aggregate in the stated direction.</span></li>
+          <li><span class="formula-relationship">Ideal through loss = −10 log10(fraction continuing), with no excess loss.</span></li>
+          <li><span class="formula-relationship">Branch level = input level + 10 log10(branch fraction), in dBm when the input is in dBm.</span></li>
+          <li><span class="formula-relationship">Additional loss = baseline received level − changed received level.</span></li>
+          <li><span class="formula-relationship">Remaining margin = received level − receiver threshold, using dBm levels to obtain dB.</span></li>
+          <li><span class="formula-label">Worked example</span><span class="equation">Ideal 90/10 split, with −5.8 dBm at the splitter input: through loss ≈ 0.46 dB, continuing level ≈ −6.26 dBm and branch level = −15.8 dBm. At a supplied −12.0 dBm threshold the continuing path retains about 5.74 dB margin. These values do not specify branch decoding performance.</span></li>
         </ul>
         </section>
       </div>
@@ -187,6 +228,21 @@
         </table>
       </div>
       </section>
+      <section class="content-panel reference-table">
+        <h3>Attack Paths and Protections</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Exposure</th><th scope="col">Engineering response</th></tr></thead>
+          <tbody>
+          <tr><td>Accessible patch panel, splice enclosure or route</td><td>Control physical access, protect exposed routes and document authorized changes.</td></tr>
+          <tr><td>A splitter or physical change diverts optical power</td><td>Protect access and use authenticated encryption for content. A working main link can coexist with a second optical path.</td></tr>
+          <tr><td>Reduced received power</td><td>Compare matched baseline readings and records. Choose end-to-end loss testing or an OTDR comparison for the question.</td></tr>
+          <tr><td>Cut or disconnection</td><td>Use physically diverse routes with tested failover. Two strands in the same conduit share a failure point.</td></tr>
+          <tr><td>Compromised endpoint or exposed keys</td><td>Protect electronic equipment, configuration and cryptographic keys. Replacing the strand does not repair endpoint compromise.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
       </div>
     </section>
 
@@ -199,6 +255,9 @@
           <li>Explain both total-internal-reflection conditions and why single-mode fiber still has timing limitations.</li>
           <li>Extend only the fiber length from 3.0 km to 5.0 km. Keep the loss rate, connector pairs, splices, transmitter and threshold fixed. Calculate total loss, received power and margin, then explain the change.</li>
           <li>Received power falls after maintenance. Choose an end-to-end or OTDR comparison, document matching conditions and state what it cannot establish.</li>
+          <li>A link changes from −5.8 to −8.3 dBm with a −12.0 dBm receiver threshold. Calculate added loss and remaining margin, then select a next diagnostic step. On the two-building route, propose protections against interception, changes to the link and service interruption, explaining each choice.</li>
+          <li>Explain why the magnetic pickup drawn for copper does not recover the optical strand’s data.</li>
+          <li>Compare the purpose of a locked enclosure, authenticated encryption and a physically separate backup route.</li>
         </ul>
     </section>
 
