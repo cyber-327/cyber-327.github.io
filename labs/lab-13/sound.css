@@ -9,3 +9,5 @@ html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:#f7
 .sound-hero .requirements{display:inline-block;border:1px solid #739e98;border-radius:999px;padding:9px 18px;max-width:100%;box-sizing:border-box}.sound-hero .title-pause{display:block;margin:0 0 14px auto}.transmission-word em,.transmission-word canvas{transition:opacity .3s}.transmission-word em:lang(ja),.transmission-word em:lang(ko),.transmission-word em:lang(zh){font-style:normal;font-family:"Yu Gothic","Malgun Gothic","Microsoft YaHei",sans-serif;font-weight:500}@media(prefers-reduced-motion:reduce){.transmission-word em,.transmission-word canvas{transition:none}}
 
 .site-header{position:static;top:auto}.sound-main{scroll-margin-top:0}html{scroll-padding-top:16px}.site-header .brand{font-size:1rem}.site-header .nav-links a{font-size:1rem}@media(max-width:700px){.site-header .nav-shell{gap:10px}.site-header .nav-links{gap:8px 14px;flex-wrap:wrap}}
+
+.lab-section h3.spaced-subheading{margin-top:2rem;margin-bottom:.35rem}

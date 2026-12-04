@@ -6,7 +6,7 @@
   <title>Lab 13 · The Last Transmission · CYBER 327</title>
   <link rel="stylesheet" href="../../theme.css">
   <link rel="stylesheet" href="../../styles.css">
-  <link rel="stylesheet" href="sound.css?v=4e20a25c430a">
+  <link rel="stylesheet" href="sound.css?v=b149ec9a2756">
   <script src="vendor/ggwave.js?v=d5fdb0a11b39" defer></script>
   <script type="module" src="app.mjs?v=5b58721860e5"></script>
   <script type="module" src="title.mjs?v=2e0a3208fd1f"></script>
@@ -23,18 +23,18 @@
     <p class="requirements"><strong>Equipment:</strong> 2 phones, 2 laptops, or 1 phone + 1 laptop</p>
   </section>
   <div id="report-download" class="controls"><a class="button-link" href="lab-13-report.docx" download>Download Lab 13 report</a><button id="stop-all" class="secondary">Stop audio &amp; microphone</button></div>
-  <nav class="steps" aria-label="Lab steps"><a href="#setup">01 / Set up</a><a href="#clue">02 / Audio steganography</a><a href="#text">03 / Inside the receiver</a><a href="#image">04 / Image mission</a><a href="#submit">05 / Report</a></nav>
+  <nav class="steps" aria-label="Lab steps"><a href="#setup">00 / Set up</a><a href="#clue">01 / Audio steganography</a><a href="#text">02 / Inside the receiver</a><a href="#image">03 / Image mission</a><a href="#submit">04 / Report</a></nav>
   <p id="global-status" role="status" aria-live="polite">Audio stays on your device. Microphone access starts only when you select Record or Listen.</p>
 
   <section id="setup" class="lab-section">
-    <div class="section-title"><span class="step-number">01</span><div><p class="eyebrow">SETUP</p><h2>Build a link, without a cable.</h2></div></div>
+    <div class="section-title"><span class="step-number">00</span><div><p class="eyebrow">SETUP</p><h2>Build a link, without a cable.</h2></div></div>
     <div class="two-col"><div><div class="md-copy"><ol><li>Open this page on two devices: 2 phones, 2 laptops, or 1 phone + 1 laptop. Use one as the sender and the other as the receiver.</li><li>Use the built-in speaker and microphone. Start about 50 cm apart at a comfortable volume.</li><li>On the receiver, start recording <strong>before</strong> the sender presses Send. Allow microphone access when asked.</li><li>Take turns with nearby teams. Stop other audio, keep the page visible, and keep the phone awake.</li></ol></div></div><aside class="note"><h3>Audio not working?</h3><div class="md-copy"><p>Check the selected input/output in your device settings. Allow the microphone for this HTTPS site. Move closer, try a moderate volume, and transmit in a quiet moment. If needed, swap sender and receiver or try a different browser. Use the supplied WAV files below for equal participation in the analysis; identify that route in your submission.</p></div></aside></div>
   </section>
 
   <section id="clue" class="lab-section">
-    <div class="section-title"><span class="step-number">02</span><div><p class="eyebrow">AUDIO STEGANOGRAPHY</p><h2>A message hidden in plain <del>sight</del> sound.</h2></div></div>
+    <div class="section-title"><span class="step-number">01</span><div><p class="eyebrow">AUDIO STEGANOGRAPHY</p><h2>A message hidden in plain <del>sight</del> sound.</h2></div></div>
     <div class="md-copy"><p>These sounds hide a visual message in their frequency pattern. This is a simple audio steganography demonstration: the message becomes apparent when you know how to look. It is not encrypted, and the sounds are not intended to pass unnoticed as ordinary speech or music.</p></div>
-    <h3>Practice: Learn where to look</h3><div class="md-copy"><p>Listen first. Can you identify the message by ear? Then reveal its spectrogram: time runs left to right, frequency runs bottom to top, and brighter color means stronger sound.</p></div>
+    <h3 class="spaced-subheading">Practice: Learn where to look</h3><div class="md-copy"><p>Listen first. Can you identify the message by ear? Then reveal its spectrogram: time runs left to right, frequency runs bottom to top, and brighter color means stronger sound.</p></div>
     <div class="controls"><button id="clue-play">Play practice audio</button><button id="clue-reveal" class="secondary">Reveal practice spectrogram</button></div>
     <div id="clue-view" hidden><canvas id="clue-spec" width="960" height="300" role="img" aria-label="Spectrogram of the selected sound; frequency and time axes are labeled"></canvas><p id="clue-caption" class="caption"></p></div>
     <h3>Recover the transmissions</h3>
@@ -46,7 +46,7 @@
   </section>
 
   <section id="text" class="lab-section">
-    <div class="section-title"><span class="step-number">03</span><div><p class="eyebrow">SIMPLE AUDIO TRANSMISSION</p><h2>Look inside the receiver.</h2></div></div>
+    <div class="section-title"><span class="step-number">02</span><div><p class="eyebrow">SIMPLE AUDIO TRANSMISSION</p><h2>Look inside the receiver.</h2></div></div>
     <div class="md-copy"><p>Send a short message using binary frequency-shift keying (FSK). A <strong>1200 Hz tone represents 0</strong>; a <strong>2200 Hz tone represents 1</strong>. Each bit lasts 80 ms. The receiver measures the two tones to decide which bit arrived.</p></div>
     <h3>Recover the transmission</h3>
     <div id="text-recovery-steps" class="md-copy"><ol><li>The sender enters a sample message in the text box below: one character or a short word of up to eight characters.</li><li>The receiver selects <strong>Record text</strong> before the sender selects <strong>Send text</strong>. After the tones finish, select <strong>Stop &amp; decode</strong>.</li><li>Enter the sent and recovered messages and the error-check result in <strong>Table 2</strong> of the report.</li><li>Inspect two message bits: one decoded as 0 and one as 1. Record each packet bit number, the two tone strengths, and the receiver's decision. Explain the decisions using those measurements.</li><li>Choose one complete message character. Record its eight received bits, decimal value, character, and packet bit range. Save a receiver screenshot showing the selected bit and byte.</li></ol></div>
@@ -73,7 +73,7 @@
   </section>
 
   <section id="image" class="lab-section">
-    <div class="section-title"><span class="step-number">04</span><div><p class="eyebrow">FINAL MISSION</p><h2>Deliver something worth seeing.</h2></div></div>
+    <div class="section-title"><span class="step-number">03</span><div><p class="eyebrow">FINAL MISSION</p><h2>Deliver something worth seeing.</h2></div></div>
     <div class="md-copy"><p>We will now use sound to send a drawing. We will utilize a different modulation method uses multiple tones and adds error correction. The same principles still apply: measure frequencies, recover data, then interpret the data. Here, the recovered data describes pixels. I recommend using a phone to be the sender.</p></div>
     <details><summary>Learn more about the difference</summary><div class="md-copy"><p>Our text modem (modulator-demodulator) chooses between two tones to recover one bit at a time. This image modem, ggwave, sends six tones together; each tone represents four bits within its frequency group. It also adds Reed–Solomon redundancy so the receiver can correct some errors. Image packets are reassembled and checked before the picture is accepted. The view below shows the received sound and packet progress, rather than presenting the simple two-tone walkthrough as this modem's internal operation.</p></div><div class="md-copy"><p><a href="https://github.com/ggerganov/ggwave#technical-details">Read the modem description</a> · <a href="vendor/LICENSE-ggwave.txt">Open-source license</a></p></div></details>
     <h3>Recover the transmission</h3><div id="image-mission-steps" class="md-copy"><ol><li>Send a drawing within your team. Compare the original and recovered images.</li><li>Receive a drawing from another team, then ask the sender to reveal the original and compare.</li></ol>
@@ -84,9 +84,9 @@
   </section>
 
   <section id="submit" class="lab-section">
-    <div class="section-title"><span class="step-number">05</span><div><p class="eyebrow">DOCUMENTATION</p><h2>Return and Report</h2></div></div>
+    <div class="section-title"><span class="step-number">04</span><div><p class="eyebrow">DOCUMENTATION</p><h2>Return and Report</h2></div></div>
     <div class="md-copy"><p>Each student should completes the report and submits a PDF through Learning Suite.</p></div>
-    <h3>Why This Lab Matters</h3>
+    <h3 class="spaced-subheading">Why This Lab Matters</h3>
     <div id="why-this-lab-matters" class="md-copy"><p>This lab puts the semester's communication principles to work: a sender represents information in a signal, a physical channel carries it, and a receiver measures and interprets what arrives. You followed that process from sound frequencies to bits, characters, and pixels.</p>
 <p>Steganography, modulation, and encryption serve different purposes. A hidden message may be visible once you know how to inspect the signal; successful transmission alone does not make the content secret. The acoustic link also shows that devices can exchange information without a network connection.</p></div>
     <div class="controls"><button id="print-report" class="secondary">Print / save this page as PDF</button><button id="reset-session" class="secondary">Reset receiver session</button></div>
