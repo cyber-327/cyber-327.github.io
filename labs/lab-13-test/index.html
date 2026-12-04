@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lab 13 Test · The Last Transmission · CYBER 327</title>
+  <link rel="stylesheet" href="../../theme.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="sound.css?v=aef337a9e3ed">
+  <script src="vendor/ggwave.js?v=d5fdb0a11b39" defer></script>
+  <script type="module" src="app.mjs?v=9c5c211a0abf"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to lab</a>
+<header class="sound-header"><a href="../../">CYBER 327</a><span>Digital Communications / Lab 13 test</span><button id="stop-all" class="secondary">Stop audio &amp; microphone</button></header>
+<main id="main" class="sound-main">
+  <section class="hero">
+    <p class="eyebrow">THE FINAL LAB / SOUND AS A COMMUNICATION CHANNEL</p>
+    <h1>The Last<br><em>Transmission.</em></h1>
+    <p class="lede">Find a message hidden in sound. Look inside a receiver. Then send a drawing through the air.</p>
+    <div class="chips"><span>Phone + laptop</span><span>About 100 minutes</span><span>No installation</span></div>
+    <p class="review-note"><strong>Test edition.</strong> Device and classroom audio checks are still in progress. This page is separate from the regular Lab 13 listing.</p>
+  </section>
+  <nav class="steps" aria-label="Lab steps"><a href="#setup">01 / Set up</a><a href="#clue">02 / Find the clue</a><a href="#text">03 / Inside the receiver</a><a href="#image">04 / Image mission</a><a href="#submit">05 / Share</a></nav>
+  <p id="global-status" role="status" aria-live="polite">Audio stays on your device. Microphone access starts only when you select Record or Listen.</p>
+
+  <section id="setup" class="lab-section">
+    <div class="section-title"><span class="step-number">01</span><div><p class="eyebrow">10 MINUTES</p><h2>Build a link, without a cable.</h2></div></div>
+    <div class="two-col"><div><ol><li>Open this page on a phone and a laptop. Use one as the sender and the other as the receiver. Either direction is supported by the design.</li><li>Use the built-in speaker and microphone. Start about 50 cm apart at a comfortable volume.</li><li>On the receiver, start recording <strong>before</strong> the sender presses Send. Allow microphone access when asked.</li><li>Take turns with nearby teams. Stop other audio, keep the page visible, and keep the phone awake.</li></ol></div><aside class="note"><h3>Everyone has a role</h3><p>Rotate the sender, receiver, designer and recorder roles. Teams need only one working link.</p><p>The page loads through the internet; your live message travels through <strong>sound</strong>. No message or microphone recording is uploaded by this tool.</p></aside></div>
+    <details><summary>Audio not working?</summary><p>Check the selected input/output in your device settings. Allow the microphone for this HTTPS site. Move closer, try a moderate volume, and transmit in a quiet moment. If needed, swap sender and receiver or try a different browser. Use the supplied WAV files below for equal participation in the analysis; identify that route in your submission.</p></details>
+  </section>
+
+  <section id="clue" class="lab-section">
+    <div class="section-title"><span class="step-number">02</span><div><p class="eyebrow">10 MINUTES</p><h2>A picture you can hear?</h2></div></div>
+    <p>Listen to the recovered recording first. Can you identify its message? Then reveal its spectrogram: time runs left to right, frequency runs bottom to top, and brighter color means stronger sound.</p>
+    <div class="controls"><button id="clue-play">Play clue</button><button id="clue-reveal" class="secondary">Reveal spectrogram</button><a class="button-link secondary" href="samples/clue.wav" download>Download clue WAV</a><label class="file-button">Inspect another audio file<input id="clue-file" type="file" accept="audio/*"></label></div>
+    <div id="clue-view" hidden><canvas id="clue-spec" width="960" height="300" role="img" aria-label="Spectrogram of the selected sound; frequency and time axes are labeled"></canvas><p id="clue-caption" class="caption"></p></div>
+    <p class="question">Save the revealed clue. Explain what one bright horizontal segment represents. Here the drawing is arranged directly in frequency and time.</p>
+  </section>
+
+  <section id="text" class="lab-section">
+    <div class="section-title"><span class="step-number">03</span><div><p class="eyebrow">30 MINUTES / TEACHING MODEM</p><h2>Look inside the receiver.</h2></div></div>
+    <p>Send a short message using binary frequency-shift keying (FSK). A <strong>1200 Hz tone represents 0</strong>; a <strong>2200 Hz tone represents 1</strong>. Each bit lasts 80 ms. The receiver measures the two tones to decide which bit arrived.</p>
+    <div class="two-col"><div class="work-panel"><h3>Sender</h3><label for="message">Your message · 1–8 basic characters</label><input id="message" type="text" maxlength="8" value="HELLO" autocomplete="off" spellcheck="false"><div class="controls"><button id="text-send">Send text</button><button id="text-save" class="secondary">Save outgoing WAV</button></div><p id="text-tx-status" class="caption">The packet includes a timing pattern, a start marker, length, message bytes and an error check.</p></div>
+    <div class="work-panel"><h3>Receiver</h3><p>Record before Send. When the tones finish, stop and decode.</p><div class="controls"><button id="text-record">Record text</button><button id="text-decode" class="secondary" disabled>Stop &amp; decode</button><label class="file-button">Decode a WAV<input id="text-file" type="file" accept="audio/*"></label></div><p id="text-rx-status" role="status">No recording yet.</p><a href="samples/text-practice.wav" download>Download a practice transmission</a></div></div>
+    <div id="walkthrough" hidden>
+      <div class="result-banner"><span>RECOVERED MESSAGE</span><strong id="text-result"></strong><p id="check-result"></p></div>
+      <div class="pipeline" aria-label="Receiver stages"><span>1 / Record sound</span><span>2 / Find timing &amp; start</span><span>3 / Compare tones</span><span>4 / Group bits</span><span>5 / Read characters</span></div>
+      <p id="sync-explanation"></p>
+      <div class="canvas-scroll"><canvas id="text-spec" width="960" height="280" role="img" aria-label="Received sound spectrogram with selected bit interval highlighted"></canvas></div>
+      <div class="controls"><button id="previous-bit" class="secondary">Previous bit</button><button id="next-bit">Next bit</button><label for="bit-slider">Inspect a bit</label><input id="bit-slider" type="range" min="0" max="1" value="0"><button id="replay-capture" class="secondary">Replay recording</button><button id="save-capture" class="secondary">Save received WAV</button></div>
+      <p class="caption">Selected byte, enlarged: each outlined interval carries one bit. Time on this view starts at the beginning of this byte.</p><canvas id="byte-spec" width="960" height="210" role="img" aria-label="Enlarged spectrogram of the selected byte with its eight bit intervals"></canvas>
+      <div class="two-col"><div class="work-panel"><h3 id="bit-title">Tone decision</h3><p>Before revealing the decision, compare the measured strengths. Which bit would you choose?</p><label>1200 Hz → 0 <meter id="low-meter" min="0" max="1" value="0"></meter></label><label>2200 Hz → 1 <meter id="high-meter" min="0" max="1" value="0"></meter></label><p id="power-values" class="caption"></p><button id="reveal-bit" class="secondary">Reveal this decision</button><p id="bit-decision" aria-live="polite">Make your prediction first.</p></div><div class="work-panel"><h3>Bits become information</h3><p id="byte-role"></p><div id="byte-bits" class="bit-boxes"></div><p id="byte-value"></p><p class="caption">The highlighted box is the selected received bit. Message bytes use basic ASCII. The length and check bytes have different jobs.</p></div></div>
+      <details><summary>How does the receiver find the right intervals?</summary><p>The sender begins with alternating 1s and 0s, followed by a known 16-bit start marker. This receiver tests possible timing alignments, finds that marker, reads the length and message, then checks the packet. The spectrogram highlight marks the full 80 ms interval; tone decisions average measurements from its middle to reduce boundary effects.</p><p>The CRC-8 error check is calculated from the length and message bytes using polynomial 0x07. A passing check supports accepting the packet; it does not guarantee that every possible error is detectable. This teaching modem detects errors and does not correct them.</p></details>
+      <p class="question">Inspect at least one complete character. Explain how sound became bits, and how those bits became that character.</p>
+    </div>
+  </section>
+
+  <section id="image" class="lab-section">
+    <div class="section-title"><span class="step-number">04</span><div><p class="eyebrow">35 MINUTES / FINAL MISSION</p><h2>Deliver something worth seeing.</h2></div></div>
+    <p>Now use a faster modem to send a drawing. It uses multiple tones and adds error correction. The same principles still apply: measure frequencies, recover data, then interpret the data. Here, the recovered data describes pixels.</p>
+    <details><summary>Connect the advanced modem to the teaching modem</summary><p>Our text modem chooses between two tones to recover one bit at a time. The image modem, ggwave, sends six tones together; each tone represents four bits within its frequency group. It also adds Reed–Solomon redundancy so the receiver can correct some errors. Image packets are reassembled and checked before the picture is accepted. The view below shows the received sound and packet progress, rather than presenting the simple two-tone walkthrough as this modem's internal operation.</p><p><a href="https://github.com/ggerganov/ggwave#technical-details">Read the modem description</a> · <a href="vendor/LICENSE-ggwave.txt">Open-source license</a></p></details>
+    <div class="two-col"><div class="work-panel"><h3>Sender / create your image</h3><label for="image-size">Drawing size</label><select id="image-size"><option value="8">8 × 8 · quick icon</option><option value="16" selected>16 × 16 · start here</option><option value="24">24 × 24 · more detail</option><option value="32">32 × 32 · longest transmission</option></select><div id="palette" class="palette" role="group" aria-label="Drawing colors"></div><canvas id="drawing" width="384" height="384" tabindex="0" role="application" aria-label="Pixel editor. Arrow keys move the cursor; Space paints using the selected color."></canvas><p class="caption">Draw with a finger or pointer. Keyboard: arrows move; Space paints. Four colors keep the transmission small.</p><div class="controls"><button id="preset" class="secondary">Example icon</button><button id="clear-image" class="secondary">Clear</button><label class="file-button">Import image<input id="image-file" type="file" accept="image/*"></label></div><p class="caption">Imported pictures are resized and converted to these four colors. The preview is exactly what will be sent.</p><div class="controls"><button id="image-send" disabled>Send image</button><button id="image-wav" class="secondary" disabled>Save outgoing WAV</button><button id="image-png" class="secondary">Save drawing PNG</button></div><p id="image-tx-status" role="status">Loading image modem…</p></div>
+    <div class="work-panel"><h3>Receiver / recover the image</h3><p>Select Listen, then ask the sender to transmit. Keep listening through all packets. Reception stops when the full image passes its check.</p><div class="controls"><button id="image-listen" disabled>Listen for image</button><button id="image-stop" class="secondary" disabled>Stop listening</button><label class="file-button">Decode an image WAV<input id="image-audio-file" type="file" accept="audio/*"></label></div><p id="image-rx-status" role="status">No image received yet.</p><canvas id="received-image" width="384" height="384" role="img" aria-label="Received image; blank until a complete checked image arrives"></canvas><div class="controls"><button id="received-png" class="secondary" disabled>Save received PNG</button><button id="image-rx-wav" class="secondary" disabled>Save received WAV</button></div><canvas id="image-spec" width="640" height="240" role="img" aria-label="Spectrogram of the image transmission recording"></canvas><p id="image-spec-caption" class="caption">The received spectrogram will appear after recording stops.</p><a href="samples/image-practice.wav" download>Download a practice image transmission</a></div></div>
+    <p class="question">Rotate roles. Send a mystery drawing to another subteam, then reveal the original and compare. Retry missing packets by sending the same image again; avoid editing the drawing between attempts.</p>
+    <p class="note">A detailed image can take tens of seconds. Transmission time is shown when the waveform is prepared. Use 16 × 16 for your first attempt. If reception fails, move closer, take turns with nearby teams, or swap devices.</p>
+  </section>
+
+  <section id="submit" class="lab-section">
+    <div class="section-title"><span class="step-number">05</span><div><p class="eyebrow">10 MINUTES</p><h2>Show what made it through.</h2></div></div>
+    <p>Each student saves a short PDF with the following evidence. Use your course submission location.</p><ol><li>A screenshot of the spectrogram clue and one sentence explaining a bright segment.</li><li>A receiver screenshot showing the two tone measurements, selected bit, and recovered character. Explain that chain in your own words.</li><li>Your team's original and recovered image, with a note about whether you used live sound or a supplied file.</li><li>Explain one feature that the image modem adds to the simple text modem.</li><li>In one or two sentences: what does this demonstrate about communication between devices without a network connection? Does sending through sound make a message secret?</li></ol>
+    <p>Credit comes from evidence and explanation, not transmission distance or speed. If your hardware does not cooperate, analyze the supplied WAV files and clearly identify that route. They exercise the same decoders, but are file analysis rather than a live acoustic link.</p>
+    <div class="controls"><button id="print-report" class="secondary">Print / save this page as PDF</button><button id="reset-session" class="secondary">Reset receiver session</button></div>
+  </section>
+  <footer class="sound-footer"><p>CYBER 327 · Digital Communications · Lab 13 test edition</p><p>Microphone recordings and images remain in this browser unless you save them. No accounts or message server.</p></footer>
+</main>
+<noscript>This lab requires JavaScript for audio generation, reception and visualization.</noscript>
+</body>
+</html>
