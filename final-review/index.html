@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Final Exam Review - CYBER 327 course material">
+  <title>Final Exam Review | CYBER 327</title>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell nav-shell" aria-label="Main navigation">
+      <a class="brand" href="../">CYBER 327</a>
+      <div class="nav-links">
+        <a href="../syllabus/">Syllabus</a>
+        <a href="../weeks/">Weekly Guides</a>
+        <a href="../labs/">Labs</a>
+        <a href="../excellence/">Excellence</a>
+      </div>
+    </nav>
+  </header>
+  <main class="shell content-shell">
+    <p class="eyebrow">Exam preparation</p>
+    <section class="page-intro review-intro">
+      <h1>Final Exam Review</h1>
+      <p class="body">Try the 60 practice questions on paper. When you're ready, reveal the answer to check your work.</p>
+      <nav class="review-jump" aria-label="Review sections"><a href="#multiple-choice">Multiple choice</a><a href="#problem-solving">Problem solving</a><a href="#short-explanations">Short explanations</a><a href="#design-problems">Design problems</a></nav>
+    </section>
+    <div class="review-content">
+      <section class="review-part" id="multiple-choice" aria-labelledby="multiple-choice-heading">
+        <h2 id="multiple-choice-heading">Multiple choice</h2>
+        <p>Choose one answer for each question. Questions 37–40 draw on the Lectures 39–40 video.</p>
+        <article class="review-question" id="question-1">
+          <h3><span>1.</span> A steady current of 6 mA flows into a junction. The current splits into two branches. If 2 mA flows out through one branch, how much flows out through the other?</h3>
+          <ol class="review-options" type="A"><li>2 mA</li><li class="review-correct">4 mA <span class="review-correct-label">Correct answer</span></li><li>6 mA</li><li>8 mA</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 1</span>
+            </summary>
+            <div class="review-solution"><p><strong>B.</strong> At a steady junction, total current in equals total current out. The other branch carries 6 − 2 = 4 mA.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-2">
+          <h3><span>2.</span> Two 220 Ω resistors are connected in series. The voltage drop across the first resistor is 2 V. What are the voltage drop across the second resistor and the supply voltage?</h3>
+          <ol class="review-options" type="A"><li class="review-correct">2 V across the second resistor and a 4 V supply. <span class="review-correct-label">Correct answer</span></li><li>1 V across the second resistor and a 3 V supply.</li><li>4 V across the second resistor and a 6 V supply.</li><li>2 V across the second resistor and a 2 V supply.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 2</span>
+            </summary>
+            <div class="review-solution"><p><strong>A.</strong> Both 220 Ω resistors carry the same current, so each drops 2 V. The supply voltage is 2 + 2 = 4 V.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-3">
+          <h3><span>3.</span> A repeating signal has peaks at 750 Hz, 1.50 kHz, and 2.25 kHz in its frequency spectrum. The 750 Hz peak is the fundamental. What are the peaks at 1.50 kHz and 2.25 kHz?</h3>
+          <ol class="review-options" type="A"><li>The first and second subharmonics of the fundamental.</li><li>The two sidebands centered on the 750 Hz peak.</li><li>The lower and upper limits of the measurement bandwidth.</li><li class="review-correct">The second and third harmonics of the fundamental. <span class="review-correct-label">Correct answer</span></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 3</span>
+            </summary>
+            <div class="review-solution"><p><strong>D.</strong> 1.50 kHz is twice 750 Hz, and 2.25 kHz is three times 750 Hz. They are the second and third harmonics.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-4">
+          <h3><span>4.</span> A transformer&#x27;s two windings have no direct electrical connection. When you switch on the current in the primary winding, you see a brief voltage pulse across the secondary. The voltage returns near zero once the current is steady. What caused the pulse?</h3>
+          <ol class="review-options" type="A"><li>A voltage drop in a wire shared by the two windings.</li><li>A steady current through the insulation between the windings.</li><li class="review-correct">A change in magnetic flux through the secondary winding. <span class="review-correct-label">Correct answer</span></li><li>A steady magnetic field from the primary winding.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 4</span>
+            </summary>
+            <div class="review-solution"><p><strong>C.</strong> Switching on the primary current changes the magnetic flux through the secondary winding. That change induces the pulse. Once the flux is steady, this induced voltage falls back toward zero.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-5">
+          <h3><span>5.</span> A receiver picks up one unwanted tone within a wide range of useful audio frequencies. You need to keep the useful frequencies on both sides of the tone. Which filter would you try first?</h3>
+          <ol class="review-options" type="A"><li>A narrow band-pass centered on the interference.</li><li class="review-correct">A narrow band-stop centered on the interference. <span class="review-correct-label">Correct answer</span></li><li>A low-pass with a cutoff below the interference.</li><li>A high-pass with a cutoff above the interference.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 5</span>
+            </summary>
+            <div class="review-solution"><p><strong>B.</strong> A narrow band-stop filter, also called a notch filter, reduces the unwanted tone while passing useful frequencies on both sides.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-6">
+          <h3><span>6.</span> A 5 kHz tone amplitude-modulates a 165 kHz carrier. At what frequencies do the two sidebands appear?</h3>
+          <ol class="review-options" type="A"><li class="review-correct">160 kHz and 170 kHz. <span class="review-correct-label">Correct answer</span></li><li>155 kHz and 175 kHz.</li><li>5 kHz and 165 kHz.</li><li>165 kHz and 170 kHz.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 6</span>
+            </summary>
+            <div class="review-solution"><p><strong>A.</strong> Subtract and add the tone frequency to the carrier frequency. The sidebands are 165 − 5 = 160 kHz and 165 + 5 = 170 kHz.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-7">
+          <h3><span>7.</span> An FM carrier is centered at 92.000 MHz. Its frequency varies between 91.975 MHz and 92.025 MHz. What is its peak frequency deviation?</h3>
+          <ol class="review-options" type="A"><li>12.5 kHz.</li><li>50 kHz.</li><li>92 MHz.</li><li class="review-correct">25 kHz. <span class="review-correct-label">Correct answer</span></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 7</span>
+            </summary>
+            <div class="review-solution"><p><strong>D.</strong> The peak deviation is the largest change from the center. Here, 92.025 − 92.000 = 0.025 MHz, or 25 kHz. The full swing from the lowest to the highest frequency is 50 kHz.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-8">
+          <h3><span>8.</span> An analog-to-digital converter (ADC) needs at least 18 different output codes. What is the smallest number of bits per sample that can provide that many codes?</h3>
+          <ol class="review-options" type="A"><li>3 bits.</li><li>4 bits.</li><li class="review-correct">5 bits. <span class="review-correct-label">Correct answer</span></li><li>6 bits.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 8</span>
+            </summary>
+            <div class="review-solution"><p><strong>C.</strong> Four bits give 2<sup>4</sup> = 16 codes, which is too few. Five bits give 2<sup>5</sup> = 32 codes.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-9">
+          <h3><span>9.</span> An ADC samples a useful signal along with higher-frequency noise. After sampling, some of the noise appears in the same frequency range as the useful signal. The sample rate is fixed. Where should you put an anti-aliasing filter?</h3>
+          <ol class="review-options" type="A"><li class="review-correct">At the analog input, before the ADC samples. <span class="review-correct-label">Correct answer</span></li><li>At the digital output, after the ADC samples.</li><li>In the playback device, after the samples are decoded.</li><li>On the ADC&#x27;s clock line.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 9</span>
+            </summary>
+            <div class="review-solution"><p><strong>A.</strong> Put the filter before the ADC. This reduces the higher-frequency noise before sampling can make it appear in the useful frequency range.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-10">
+          <h3><span>10.</span> A system sends one parity bit with each frame. Exactly four data bits flip during transmission. The parity bit arrives unchanged. What does the parity check report?</h3>
+          <ol class="review-options" type="A"><li>A failure, because more than one bit flipped.</li><li>A failure only if the flipped bits were separated in the frame.</li><li class="review-correct">A pass, because an even number of flips preserves parity. <span class="review-correct-label">Correct answer</span></li><li>A pass only if the system uses even parity.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 10</span>
+            </summary>
+            <div class="review-solution"><p><strong>C.</strong> Each bit flip switches the parity of the number of 1s. Four flips restore the original parity, so the check passes and misses the error.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-11">
+          <h3><span>11.</span> A block code can correct one wrong bit per block. Which receiver action is an example of correcting the error?</h3>
+          <ol class="review-options" type="A"><li>Discard the block after it fails the check.</li><li>Count the block as one that failed the check.</li><li>Ask the sender to send the block again.</li><li class="review-correct">Use the extra check bits to recover the original block. <span class="review-correct-label">Correct answer</span></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 11</span>
+            </summary>
+            <div class="review-solution"><p><strong>D.</strong> The extra check bits let the receiver locate and correct the one-bit error in the block it received.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-12">
+          <h3><span>12.</span> In a constellation diagram, one point represents <code>00</code> and its nearest neighbor represents <code>01</code>. Noise causes the receiver to choose <code>01</code> when the sender transmitted <code>00</code>. How many bits in this symbol are wrong?</h3>
+          <ol class="review-options" type="A"><li>Zero.</li><li class="review-correct">One. <span class="review-correct-label">Correct answer</span></li><li>Two.</li><li>The answer depends on the sample rate.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 12</span>
+            </summary>
+            <div class="review-solution"><p><strong>B.</strong> Only the final bit differs between <code>00</code> and <code>01</code>, so one bit is wrong.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-13">
+          <h3><span>13.</span> On an eye diagram, the two voltage levels are farthest apart near the middle of each bit. Where should the receiver sample to give itself the most room for voltage noise?</h3>
+          <ol class="review-options" type="A"><li>At the beginning of each bit, near the transitions.</li><li>At the end of each bit, just before the next bit starts.</li><li class="review-correct">Near the middle of each bit, where the levels are farthest apart. <span class="review-correct-label">Correct answer</span></li><li>At any point during the bit, because the decision threshold is fixed.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 13</span>
+            </summary>
+            <div class="review-solution"><p><strong>C.</strong> Near the middle of the bit, the voltage levels are farthest apart. Noise has to move the sample farther to push it across the decision threshold.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-14">
+          <h3><span>14.</span> In Lab 2, you leave the signal generator alone and change the oscilloscope from 1 V per division to 0.5 V per division. The trace now looks twice as tall. What happened to the signal&#x27;s peak-to-peak voltage?</h3>
+          <ol class="review-options" type="A"><li class="review-correct">It stayed the same. Each division now represents less voltage. <span class="review-correct-label">Correct answer</span></li><li>It doubled because the trace takes up twice as many divisions.</li><li>It fell by half because the volts-per-division setting fell by half.</li><li>It increased by 0.5 V because that is how much the setting changed.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 14</span>
+            </summary>
+            <div class="review-solution"><p><strong>A.</strong> You changed only the scope&#x27;s display scale. Each vertical division now represents half as much voltage, so the same peak-to-peak voltage takes up twice as many divisions.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-15">
+          <h3><span>15.</span> An ideal amplifier multiplies the signal power and the noise power in the same frequency band by the same factor. It adds negligible noise of its own. How does the output signal-to-noise ratio (SNR) compare with the input SNR?</h3>
+          <ol class="review-options" type="A"><li>It rises by the amplifier’s power gain.</li><li class="review-correct">It stays the same because the ratio is unchanged. <span class="review-correct-label">Correct answer</span></li><li>It falls by the amplifier’s power gain.</li><li>It improves only if the input noise level was below the signal level.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 15</span>
+            </summary>
+            <div class="review-solution"><p><strong>B.</strong> SNR is signal power divided by noise power. Multiplying both by the same gain leaves the ratio unchanged.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-16">
+          <h3><span>16.</span> Two links have the same gross bit rate and carry the same number of useful bits per frame. Link X successfully delivers more frames per minute. Which result is higher for Link X?</h3>
+          <ol class="review-options" type="A"><li>The number of symbols sent each second.</li><li>The number of bits carried by each symbol.</li><li>The theoretical capacity of the channel.</li><li class="review-correct">The number of useful bits delivered each second. <span class="review-correct-label">Correct answer</span></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 16</span>
+            </summary>
+            <div class="review-solution"><p><strong>D.</strong> Each successful frame carries the same number of useful bits. Delivering more successful frames each second delivers more useful bits each second.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-17">
+          <h3><span>17.</span> A UART receiver reads these eight data bits in time order: <code>0 1 1 0 1 0 0 1</code>. The least significant bit arrives first. How do you write the byte with its most significant bit first?</h3>
+          <ol class="review-options" type="A"><li class="review-correct"><code>10010110</code> <span class="review-correct-label">Correct answer</span></li><li><code>01101001</code></li><li><code>10011010</code></li><li><code>01100101</code></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 17</span>
+            </summary>
+            <div class="review-solution"><p><strong>A.</strong> Write the last bit received first and work backward through the eight bits. The result is <code>10010110</code>.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-18">
+          <h3><span>18.</span> A UART sender sends eight data bits and a parity bit. The receiver expects eight data bits with no parity bit. Both devices already use the same voltage levels and bit rate. Which change makes them read the frame the same way?</h3>
+          <ol class="review-options" type="A"><li>Change the type of cable.</li><li>Lower the bit rate on both devices.</li><li class="review-correct">Set both devices to use the same parity setting. <span class="review-correct-label">Correct answer</span></li><li>Add a voltage translator between the devices.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 18</span>
+            </summary>
+            <div class="review-solution"><p><strong>C.</strong> Set both devices to use the same parity setting. They then agree on whether to expect a parity bit before the stop bit.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-19">
+          <h3><span>19.</span> A receiver reads the voltage on wire A minus the voltage on wire B. Before a disturbance, wire A is at 1.8 V and wire B is at 1.2 V. The disturbance raises both voltages by 0.4 V. What difference does the receiver read now?</h3>
+          <ol class="review-options" type="A"><li>0.2 V.</li><li>1.0 V.</li><li>3.8 V.</li><li class="review-correct">0.6 V. <span class="review-correct-label">Correct answer</span></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 19</span>
+            </summary>
+            <div class="review-solution"><p><strong>D.</strong> The new voltages are 2.2 V and 1.6 V. Their difference is 2.2 − 1.6 = 0.6 V. The same disturbance on both wires cancels in the subtraction.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-20">
+          <h3><span>20.</span> A lab team compares 6,000 received bits with the bits it sent and finds 12 errors. What bit error rate did the team measure?</h3>
+          <ol class="review-options" type="A"><li>0.02%.</li><li class="review-correct">0.2%. <span class="review-correct-label">Correct answer</span></li><li>2%.</li><li>20%.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 20</span>
+            </summary>
+            <div class="review-solution"><p><strong>B.</strong> Divide the number of wrong bits by the number compared. The bit error rate is <math><mfrac><mn>12</mn><mn>6,000</mn></mfrac></math> = 0.002, or 0.2%.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-21">
+          <h3><span>21.</span> A 50 Ω coaxial cable connects to a 50 Ω load. You replace one short section with a 75 Ω cable, and unwanted reflections appear. What should you use for that short section?</h3>
+          <ol class="review-options" type="A"><li>A 75 Ω cable with a higher current rating.</li><li>Any cable with low DC resistance.</li><li class="review-correct">A 50 Ω cable with matching 50 Ω connectors. <span class="review-correct-label">Correct answer</span></li><li>A 50 Ω cable with 75 Ω adapters at both ends.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 21</span>
+            </summary>
+            <div class="review-solution"><p><strong>C.</strong> A 50 Ω section with matching connectors keeps the cable at the same characteristic impedance. That removes the mismatch introduced by the 75 Ω section.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-22">
+          <h3><span>22.</span> You send the same test pulse down the same cable twice. Before the second test, you replace the component at the far end with a load that matches the cable&#x27;s impedance. The reflected pulse almost disappears. What most likely caused the original reflection?</h3>
+          <ol class="review-options" type="A"><li>A loose connector halfway along the cable.</li><li class="review-correct">The original load&#x27;s impedance differed from the cable&#x27;s impedance. <span class="review-correct-label">Correct answer</span></li><li>Signal power dropped as the pulse traveled along the cable.</li><li>The pulse took time to travel from one end of the cable to the other.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 22</span>
+            </summary>
+            <div class="review-solution"><p><strong>B.</strong> Only the load changed. The large drop in the reflection after matching it points to an impedance difference between the original load and the cable.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-23">
+          <h3><span>23.</span> In free space, two antennas are moved from 12 m apart to 24 m apart. Frequency, transmit power, and antenna gains stay the same. The free-space path loss in dB is 20 log<sub>10</sub>(4πd/λ), where d is distance and λ is wavelength. How does the received power change?</h3>
+          <ol class="review-options" type="A"><li class="review-correct">Down by 6 dB. <span class="review-correct-label">Correct answer</span></li><li>Down by 3 dB.</li><li>Up by 3 dB.</li><li>Up by 6 dB.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 23</span>
+            </summary>
+            <div class="review-solution"><p><strong>A.</strong> Doubling the distance doubles the term inside the logarithm, adding 20 log<sub>10</sub>(2) ≈ 6 dB of path loss. Received power falls by about 6 dB, to one-quarter of its earlier value.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-24">
+          <h3><span>24.</span> A metal barrier blocks the direct path from a transmitter to a receiver. The signal cannot pass through the barrier, and reflections are negligible. The receiver still picks up a weak signal just behind the barrier&#x27;s edge. Which effect explains this?</h3>
+          <ol class="review-options" type="A"><li>Refraction through the barrier.</li><li>A reflection from a nearby surface.</li><li>Free-space spreading along a clear straight path.</li><li class="review-correct">Diffraction around the barrier’s edge. <span class="review-correct-label">Correct answer</span></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 24</span>
+            </summary>
+            <div class="review-solution"><p><strong>D.</strong> Diffraction lets some wave energy spread around the barrier&#x27;s edge into the region behind it.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-25">
+          <h3><span>25.</span> You are checking wireless coverage in a room. The signal is strong at one desk and weak a few steps away. The receiver can pick up the direct signal and signals reflected off the walls. How should you take readings to get a better picture of coverage?</h3>
+          <ol class="review-options" type="A"><li>Record only the strongest reading in the room.</li><li class="review-correct">Measure at several positions with the same transmitter settings. <span class="review-correct-label">Correct answer</span></li><li>Raise or lower transmit power until every position gives the same reading.</li><li>Check each position at a different transmit frequency.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 25</span>
+            </summary>
+            <div class="review-solution"><p><strong>B.</strong> Direct and reflected signals can add at one position and partly cancel at another. Readings at several positions show that variation while keeping the transmitter settings fixed.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-26">
+          <h3><span>26.</span> Light travels from air into a material where it moves more slowly. Its frequency stays the same. What happens to its wavelength in the material?</h3>
+          <ol class="review-options" type="A"><li>It increases because the speed decreases.</li><li>It stays fixed because the source frequency stays fixed.</li><li class="review-correct">It decreases because the speed decreases at the same frequency. <span class="review-correct-label">Correct answer</span></li><li>It is determined entirely by the power at the boundary.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 26</span>
+            </summary>
+            <div class="review-solution"><p><strong>C.</strong> Wavelength equals speed divided by frequency. At the same frequency, light traveling more slowly has a shorter wavelength.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-27">
+          <h3><span>27.</span> When a fiber cable is bent sharply, the receiver gets less power. When you straighten the cable, the power returns to its earlier level. What change would help prevent this loss?</h3>
+          <ol class="review-options" type="A"><li class="review-correct">Route the cable with a gentler bend. <span class="review-correct-label">Correct answer</span></li><li>Increase the receiver&#x27;s sample rate.</li><li>Use a receiver that supports a higher data rate.</li><li>Use another tight bend to hold the cable in place.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 27</span>
+            </summary>
+            <div class="review-solution"><p><strong>A.</strong> The power returned when the cable was straightened, so the sharp bend was causing loss. A gentler bend addresses that cause.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-28">
+          <h3><span>28.</span> In a fiber link, light pulses spread out as they travel and start to overlap at the receiver. The receiver already gets enough power. What change would give it more time to tell one pulse from the next?</h3>
+          <ol class="review-options" type="A"><li>Increase the transmitter power.</li><li>Send the bits faster.</li><li>Change the voltage threshold the receiver uses to read bits.</li><li class="review-correct">Send the bits more slowly. <span class="review-correct-label">Correct answer</span></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 28</span>
+            </summary>
+            <div class="review-solution"><p><strong>D.</strong> At a lower bit rate, there is more time between pulses. That reduces how much a spread-out pulse interferes with the next bit.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-29">
+          <h3><span>29.</span> A fiber loses 0.4 dB per kilometer. You add 5 km of the same fiber. Assume the connector losses stay the same. How much does the fiber loss increase?</h3>
+          <ol class="review-options" type="A"><li>0.08 dB.</li><li>0.4 dB.</li><li class="review-correct">2 dB. <span class="review-correct-label">Correct answer</span></li><li>12.5 dB.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 29</span>
+            </summary>
+            <div class="review-solution"><p><strong>C.</strong> Multiply the loss per kilometer by the added length. The extra loss is 0.4 dB/km × 5 km = 2 dB.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-30">
+          <h3><span>30.</span> A power meter shows that less light is reaching the end of a fiber cable than before. A technician uses an optical time-domain reflectometer (OTDR). What extra information can the OTDR provide?</h3>
+          <ol class="review-options" type="A"><li class="review-correct">Approximately where along the fiber a reflection or loss event occurred. <span class="review-correct-label">Correct answer</span></li><li>How many bits the receiver decoded incorrectly.</li><li>The highest data rate the link can support.</li><li>Whether the receiver can still read messages at the lower power.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 30</span>
+            </summary>
+            <div class="review-solution"><p><strong>A.</strong> An OTDR sends a pulse and measures when light returns. It uses that travel time to estimate where along the fiber a reflection or loss event occurred.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-31">
+          <h3><span>31.</span> Two optical receivers report −9 dBm and −13 dBm. Which receiver gets more power, and by how much?</h3>
+          <ol class="review-options" type="A"><li>The −9 dBm receiver, by 22 dB.</li><li>The −13 dBm receiver, by 4 dB.</li><li>The −13 dBm receiver, by 22 dB.</li><li class="review-correct">The −9 dBm receiver, by 4 dB. <span class="review-correct-label">Correct answer</span></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 31</span>
+            </summary>
+            <div class="review-solution"><p><strong>D.</strong> −9 dBm is the higher power level. The difference is −9 − (−13) = 4 dB.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-32">
+          <h3><span>32.</span> An ideal optical splitter sends 80% of the incoming light power along the main fiber. How many decibels lower is the power just after the splitter on that fiber than just before the splitter?</h3>
+          <ol class="review-options" type="A"><li>About 0.20 dB.</li><li class="review-correct">About 0.97 dB. <span class="review-correct-label">Correct answer</span></li><li>About 6.99 dB.</li><li>About 8.00 dB.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 32</span>
+            </summary>
+            <div class="review-solution"><p><strong>B.</strong> Eighty percent is a power ratio of 0.80. The drop in power is −10 log<sub>10</sub>(0.80) ≈ 0.97 dB.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-33">
+          <h3><span>33.</span> Two devices need to send data through a cable with no continuous electrical conductor between them. Which option works?</h3>
+          <ol class="review-options" type="A"><li>Shielded twisted pair.</li><li>Coaxial cable with a grounded shield.</li><li class="review-correct">A nonconductive optical fiber link. <span class="review-correct-label">Correct answer</span></li><li>An unshielded differential pair.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 33</span>
+            </summary>
+            <div class="review-solution"><p><strong>C.</strong> Optical fiber carries light through a nonconductive cable. The other options carry electrical signals on metal conductors.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-34">
+          <h3><span>34.</span> A lab needs to send three separate data streams at the same time through one fiber. Which design uses wavelength-division multiplexing (WDM)?</h3>
+          <ol class="review-options" type="A"><li class="review-correct">Give each stream a different wavelength and separate them by wavelength at the receiver. <span class="review-correct-label">Correct answer</span></li><li>Give each stream its own time slots on the same wavelength.</li><li>Send each stream on its own fiber.</li><li>Give each stream its own address and send all three on the same optical carrier.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 34</span>
+            </summary>
+            <div class="review-solution"><p><strong>A.</strong> With WDM, each stream has its own optical wavelength. The streams travel together in one fiber, and the receiver separates them by wavelength.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-35">
+          <h3><span>35.</span> A second receiver gets a copy of the bits traveling over a fiber link. The message was correctly encrypted, and the second receiver has no key. What does recovering those bits tell you?</h3>
+          <ol class="review-options" type="A"><li>The second receiver must have obtained the key.</li><li>A cleaner copy of the signal would let the second receiver read the message.</li><li>Encryption automatically tells the sender when someone has copied the signal.</li><li class="review-correct">The second receiver has a copy of the encrypted data. It still needs the key to read the message. <span class="review-correct-label">Correct answer</span></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 35</span>
+            </summary>
+            <div class="review-solution"><p><strong>D.</strong> The second receiver recovered the encrypted bits. It still needs the key to turn those bits back into a readable message.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-36">
+          <h3><span>36.</span> A cable is cut, so encrypted packets stop reaching their destination. You have no evidence that anyone read or changed the packets. Which security property does the cut directly affect?</h3>
+          <ol class="review-options" type="A"><li>Confidentiality.</li><li class="review-correct">Availability. <span class="review-correct-label">Correct answer</span></li><li>Integrity.</li><li>Authentication.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 36</span>
+            </summary>
+            <div class="review-solution"><p><strong>B.</strong> The cut stops delivery, which affects availability.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-37">
+          <h3><span>37.</span> Two linearly polarized antennas have a clear path between them. You turn the receiving antenna so that its polarization is at a right angle to the transmitting antenna&#x27;s polarization. In the ideal case, what happens?</h3>
+          <ol class="review-options" type="A"><li>The carrier frequency shifts.</li><li>The received power increases because the receiver picks up two components.</li><li class="review-correct">The received power drops because the polarizations are perpendicular. <span class="review-correct-label">Correct answer</span></li><li>The received power stays the same because the antennas are still the same distance apart.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 37</span>
+            </summary>
+            <div class="review-solution"><p><strong>C.</strong> A linearly polarized receiving antenna responds to the part of the electric field aligned with it. At a right angle, that part is zero in the ideal case.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-38">
+          <h3><span>38.</span> A transmitter supplies 17 dBm to a feed line that loses 2 dB. The antenna has 8 dBi of gain in the direction you are studying. What is the effective isotropic radiated power (EIRP) in that direction?</h3>
+          <ol class="review-options" type="A"><li class="review-correct">23 dBm. <span class="review-correct-label">Correct answer</span></li><li>25 dBm.</li><li>27 dBm.</li><li>15 dBm.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 38</span>
+            </summary>
+            <div class="review-solution"><p><strong>A.</strong> Subtract the feed line loss and add the directional antenna gain. EIRP = 17 dBm − 2 dB + 8 dBi = 23 dBm.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-39">
+          <h3><span>39.</span> A GPS receiver uses signal travel time to estimate its distance from a satellite. The receiver overestimates the travel time. With everything else the same, what happens to the distance it calculates?</h3>
+          <ol class="review-options" type="A"><li>The estimate is too short.</li><li>The estimate stays the same because the signal speed stays the same.</li><li>The estimate changes only if the satellite&#x27;s transmit power changes.</li><li class="review-correct">The estimate is too long. <span class="review-correct-label">Correct answer</span></li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 39</span>
+            </summary>
+            <div class="review-solution"><p><strong>D.</strong> The receiver estimates distance by multiplying travel time by signal speed. A travel time that is too long gives a distance that is too long.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-40">
+          <h3><span>40.</span> A satellite ground station expects to receive −78 dBm. Its receiver needs at least −84 dBm. What is the link margin?</h3>
+          <ol class="review-options" type="A"><li>−6 dB.</li><li class="review-correct">+6 dB. <span class="review-correct-label">Correct answer</span></li><li>+6 dBm.</li><li>+162 dB.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 40</span>
+            </summary>
+            <div class="review-solution"><p><strong>B.</strong> Subtract the minimum required power from the expected received power. The link margin is −78 − (−84) = +6 dB.</p></div>
+          </details>
+        </article>
+      </section>
+      <section class="review-part" id="problem-solving" aria-labelledby="problem-solving-heading">
+        <h2 id="problem-solving-heading">Problem solving</h2>
+        <p>Show how you got each answer and include units.</p>
+        <article class="review-question" id="question-41">
+          <h3><span>41.</span> When the connected device changes the voltage</h3>
+          <p>A 6.0 V supply feeds two 1.0 kΩ resistors in series. The output is across the lower resistor. Then you connect a device with a 2.0 kΩ input resistance across that resistor.</p><ol class="review-options" type="a"><li>Find the output voltage before you connect the device.</li><li>Find the lower branch&#x27;s combined resistance and the new output voltage.</li><li>Explain why the output voltage changes even though the supply stays at 6.0 V.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 41</span>
+            </summary>
+            <div class="review-solution"><ol class="review-options" type="a"><li>The equal resistors split the supply voltage in half. The output is 6.0 V × <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> = 3.0 V.</li><li>The lower 1.0 kΩ resistor and the device&#x27;s 2.0 kΩ input are in parallel. Their combined resistance is (1.0 × 2.0)/(1.0 + 2.0) = 0.667 kΩ. The new output is 6.0 V × [0.667/(1.0 + 0.667)] = 2.40 V.</li><li>The device gives current another path through the lower branch. That lowers the branch&#x27;s effective resistance, so the branch gets a smaller share of the supply voltage.</li></ol></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-42">
+          <h3><span>42.</span> SNR when noise increases</h3>
+          <p>A receiver measures 12.0 mW of signal power and 0.240 mW of noise power over the same frequency band.</p><ol class="review-options" type="a"><li>Find the signal-to-noise ratio as a power ratio and in dB.</li><li>Signal power stays the same, but noise power rises to 0.960 mW. Find the new SNR in dB. Explain why it rises or falls.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 42</span>
+            </summary>
+            <div class="review-solution"><ol class="review-options" type="a"><li>Divide signal power by noise power. The ratio is <math><mfrac><mn>12.0</mn><mn>0.240</mn></mfrac></math> = 50.0. In dB, 10 log<sub>10</sub>(50.0) ≈ 16.99 dB.</li><li>The new ratio is <math><mfrac><mn>12.0</mn><mn>0.960</mn></mfrac></math> = 12.5. In dB, 10 log<sub>10</sub>(12.5) ≈ 10.97 dB. The SNR falls by about 6.02 dB because noise quadrupled while signal power stayed the same.</li></ol></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-43">
+          <h3><span>43.</span> Sampling with an unwanted tone</h3>
+          <p>A sensor&#x27;s useful signal contains frequencies up to 6.0 kHz. You can sample at 10.0 or 16.0 ksample/s. An unwanted 11.0 kHz tone also reaches the ADC.</p><ol class="review-options" type="a"><li>Which sample rate can represent the full useful frequency range under ideal conditions? Explain your choice.</li><li>At that rate, what frequency will the unwanted tone appear to have? Will it fall within the useful range?</li><li>Where should the filter go? Which frequencies should it pass or reduce?</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 43</span>
+            </summary>
+            <div class="review-solution"><ol class="review-options" type="a"><li>Use 16.0 ksample/s. Twice the highest useful frequency is 2 × 6.0 = 12.0 ksample/s, so 10.0 ksample/s is too slow.</li><li>At 16.0 ksample/s, the 11.0 kHz tone appears at |16.0 − 11.0| = 5.0 kHz. That is inside the useful range.</li><li>Put an analog filter before the ADC. It should pass frequencies through 6.0 kHz and reduce the 11.0 kHz tone before sampling can fold it into the useful range.</li></ol></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-44">
+          <h3><span>44.</span> Finding a low-pass filter&#x27;s cutoff</h3>
+          <p>An RC low-pass filter uses a 2.0 kΩ resistor and a 0.10 µF capacitor. You want to keep a 100 Hz tone and reduce a 5.0 kHz tone. Use f = 1/(2πRC).</p><ol class="review-options" type="a"><li>Find the cutoff frequency.</li><li>Which tone will the filter reduce more? Use the cutoff frequency to explain why.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 44</span>
+            </summary>
+            <div class="review-solution"><ol class="review-options" type="a"><li>Multiply R and C to get (2.0 × 10<sup>3</sup> Ω)(0.10 × 10<sup>−6</sup> F) = 2.0 × 10<sup>−4</sup> s. The cutoff is 1/(2πRC) ≈ 796 Hz.</li><li>The filter reduces the 5.0 kHz tone more. That tone is well above the cutoff, while the 100 Hz tone is below it.</li></ol></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-45">
+          <h3><span>45.</span> Can the modem meet the required data rate?</h3>
+          <p>A 16-QAM modem sends 110,000 symbols per second over a 120 kHz channel. The SNR is 15 as a power ratio. Overhead uses 25% of the bits. The application needs at least 315 kbit/s of useful data.</p><ol class="review-options" type="a"><li>How many bits per second does the modem transmit in total, including overhead?</li><li>How many bits per second are left for useful data?</li><li>What is the Shannon capacity? Is the useful data rate high enough for the application? Is it below the Shannon capacity?</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 45</span>
+            </summary>
+            <div class="review-solution"><ol class="review-options" type="a"><li>Each 16-QAM symbol carries log<sub>2</sub>(16) = 4 bits. The total rate is 110,000 × 4 = 440,000 bit/s, or 440 kbit/s.</li><li>After 25% overhead, 75% of the transmitted bits carry useful data. The useful rate is 440 × 0.75 = 330 kbit/s.</li><li>Shannon capacity is 120 kHz × log<sub>2</sub>(1 + 15) = 480 kbit/s. The useful rate of 330 kbit/s meets the 315 kbit/s requirement and is below capacity. In practice, measure the error rate to check how reliably the link delivers data.</li></ol></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-46">
+          <h3><span>46.</span> Finding UART rates from frame timing</h3>
+          <p>A UART trace shows frames that each last 125 µs. Each frame has one start bit, eight data bits, and one stop bit. There are no gaps between frames.</p><ol class="review-options" type="a"><li>Find the total number of bits sent per second, including the start and stop bits.</li><li>Find the number of data bits sent per second. How long does it take to send four complete frames?</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 46</span>
+            </summary>
+            <div class="review-solution"><ol class="review-options" type="a"><li>A complete frame has 10 bits. Divide 10 by 125 × 10<sup>−6</sup> s to get 80,000 bit/s.</li><li>Eight of the ten bits carry data, so the data rate is 80,000 × <math><mfrac><mn>8</mn><mn>10</mn></mfrac></math> = 64,000 bit/s. Four frames take 4 × 125 µs = 500 µs.</li></ol></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-47">
+          <h3><span>47.</span> Finding the distance between two cable reflections</h3>
+          <p>A time-domain reflectometer (TDR) sends a pulse down a cable. Two reflections return, at 60 ns and 210 ns after launch. They come from two separate points on the same cable. The pulse travels at 2.00 × 10<sup>8</sup> m/s.</p><ol class="review-options" type="a"><li>How far apart are the points that caused the reflections?</li><li>The next test adds 20 ns to both time readings. What distance would you calculate now? Explain why.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 47</span>
+            </summary>
+            <div class="review-solution"><ol class="review-options" type="a"><li>The return times differ by 210 − 60 = 150 ns. The pulse travels to each point and back, so the one-way separation is (2.00 × 10<sup>8</sup> m/s)(150 × 10<sup>−9</sup> s)/2 = 15.0 m.</li><li>The new times are 80 ns and 230 ns. The difference is still 150 ns because the same offset was added to both readings. The separation is still 15.0 m.</li></ol></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-48">
+          <h3><span>48.</span> Is the modem fast enough?</h3>
+          <p>A 16-QAM modem sends 90,000 symbols per second over an 80 kHz channel. The signal-to-noise ratio is 31 as a power ratio. The modem uses 15% of its transmitted bits for overhead, such as control and error checking. The application needs at least 320 kbit/s of useful data.</p><ol class="review-options" type="a"><li>How many bits per second does the modem transmit in total, including overhead?</li><li>How many bits per second are left for useful data?</li><li>What is the Shannon capacity? Is the useful data rate high enough for the application? Is it below the Shannon capacity?</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 48</span>
+            </summary>
+            <div class="review-solution"><ol class="review-options" type="a"><li>Each 16-QAM symbol carries log<sub>2</sub>(16) = 4 bits. The total rate is 90,000 × 4 = 360,000 bit/s, or 360 kbit/s.</li><li>After 15% overhead, 85% of the transmitted bits carry useful data. The useful rate is 360 × 0.85 = 306 kbit/s.</li><li>Shannon capacity is 80 kHz × log<sub>2</sub>(1 + 31) = 400 kbit/s. The useful rate of 306 kbit/s falls 14 kbit/s short of the 320 kbit/s requirement. It is below the Shannon capacity.</li></ol></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-49">
+          <h3><span>49.</span> Finding how much connector loss a fiber link can tolerate</h3>
+          <p>A fiber transmitter sends −2 dBm into the link. The receiver&#x27;s sensitivity is −14 dBm. The fiber and splices together lose 5 dB. Assume the connectors are the only other source of loss. The design requires received power to be at least 3 dB above the receiver&#x27;s sensitivity.</p><ol class="review-options" type="a"><li>What is the largest total connector loss the link can tolerate?</li><li>The measured connector loss is 5 dB. What is the actual link margin? By how much must you reduce connector loss to meet the margin requirement?</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 49</span>
+            </summary>
+            <div class="review-solution"><ol class="review-options" type="a"><li>With 3 dB of margin, the minimum acceptable power is −14 + 3 = −11 dBm. After fiber and splice losses, power before connector loss is −2 − 5 = −7 dBm. The connectors can lose at most 4 dB.</li><li>With 5 dB of connector loss, received power is −12 dBm. This is 2 dB above sensitivity. Reduce the connector loss by at least 1 dB to reach the required 3 dB margin.</li></ol></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-50">
+          <h3><span>50.</span> Finding the useful data rate of a sound link</h3>
+          <p>A sound link sends 8 timing bits, 16 useful data bits, and 8 check bits in each frame. Each bit takes 25 ms to send. There are no gaps or retransmissions.</p><ol class="review-options" type="a"><li>How long does one complete frame take to send? What is the total bit rate?</li><li>What is the useful data rate in bit/s? Explain why it differs from the total bit rate.</li></ol>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 50</span>
+            </summary>
+            <div class="review-solution"><ol class="review-options" type="a"><li>A frame has 32 bits. It takes 32 × 0.025 s = 0.800 s to send, so the total bit rate is <math><mfrac><mn>32</mn><mn>0.800</mn></mfrac></math> = 40.0 bit/s.</li><li>Each frame carries 16 useful bits, so the useful rate is <math><mfrac><mn>16</mn><mn>0.800</mn></mfrac></math> = 20.0 bit/s. The timing and check bits take up the other half of the frame.</li></ol></div>
+          </details>
+        </article>
+      </section>
+      <section class="review-part" id="short-explanations" aria-labelledby="short-explanations-heading">
+        <h2 id="short-explanations-heading">Short explanations</h2>
+        <p>Use two or three sentences to explain your reasoning.</p>
+        <article class="review-question" id="question-51">
+          <h3><span>51.</span> Receiver sensitivity and selectivity</h3>
+          <p>Receiver A can use a weaker wanted signal than Receiver B. Receiver B does a better job rejecting interference from the next channel. Which receiver has better sensitivity? Which has better selectivity? Why can the two tests favor different receivers?</p>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 51</span>
+            </summary>
+            <div class="review-solution"><p>Receiver A has better sensitivity because it can use a weaker wanted signal. Receiver B has better selectivity because it separates the wanted channel from nearby interference more effectively. Internal noise and channel filtering can affect the two measurements differently.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-52">
+          <h3><span>52.</span> A pulse appears on a nearby wire</h3>
+          <p>In a lab test, a quiet cable shows a small pulse whenever the voltage on a nearby cable changes sharply. The two conductors do not touch. What causes the pulse on the quiet cable? Why might moving the cables farther apart make it smaller?</p>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 52</span>
+            </summary>
+            <div class="review-solution"><p>When the voltage or current changes on one cable, its changing electric or magnetic field can induce a pulse on the nearby cable. Moving the cables farther apart usually weakens that coupling, so the induced pulse can become smaller.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-53">
+          <h3><span>53.</span> Sample rate and bit depth</h3>
+          <p>An ADC measures a slowly changing voltage. You can double the sample rate or increase the bit depth. The ADC&#x27;s input voltage range stays the same. Which change gives you readings closer together in time? Which change gives you smaller steps between the voltages the ADC can report? Explain both.</p>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 53</span>
+            </summary>
+            <div class="review-solution"><p>A higher sample rate takes readings closer together in time. More bits give the ADC more possible output codes across the same voltage range, so the steps between reported voltages become smaller.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-54">
+          <h3><span>54.</span> A square wave through a low-pass filter</h3>
+          <p>You send a 100 Hz square wave through a low-pass filter. The output still repeats 100 times per second, but the edges are rounded. Why did the shape change while the repetition rate stayed the same?</p>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 54</span>
+            </summary>
+            <div class="review-solution"><p>The filter passes the 100 Hz fundamental and weakens the higher harmonics that help make the edges sharp. The output has rounder edges and still repeats at the fundamental frequency of 100 Hz.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-55">
+          <h3><span>55.</span> Pulse spreading and attenuation</h3>
+          <p>At a higher bit rate, light pulses start to overlap at the receiver even though it gets enough power. How can this overlap cause bit errors? How is pulse spreading different from attenuation?</p>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 55</span>
+            </summary>
+            <div class="review-solution"><p>A wide pulse can spill into the next bit interval and make the receiver misread that bit. Attenuation reduces power, which can make the signal harder to distinguish from noise.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-56">
+          <h3><span>56.</span> Recovering words from sound</h3>
+          <p>In one recording, the energy pattern in a spectrogram forms the letters of a word. In a second recording, the same word is sent as bits using two tones. Why can you read the first word directly from the spectrogram? What steps does the receiver take to turn the second recording into text?</p>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 56</span>
+            </summary>
+            <div class="review-solution"><p>The first recording puts sound energy at times and frequencies that draw letters in the spectrogram. For the second, the receiver finds the bit timing, compares the two tones in each bit interval, groups the recovered bits into bytes, and converts the bytes to characters.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-57">
+          <h3><span>57.</span> Weak signal or more noise?</h3>
+          <p>Two links stop working and have the same measured SNR. On one link, the signal got weaker. On the other, signal power stayed the same and noise increased. Why does SNR alone leave the cause unclear? What would you measure to tell the two cases apart?</p>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 57</span>
+            </summary>
+            <div class="review-solution"><p>SNR is signal power divided by noise power. A weaker signal or stronger noise can produce the same ratio. Measure signal power and in-band noise power separately with the same settings and compare them with earlier readings.</p></div>
+          </details>
+        </article>
+        <article class="review-question" id="question-58">
+          <h3><span>58.</span> What a CRC can tell you</h3>
+          <p>A received frame passes its cyclic redundancy check (CRC). What does this say about transmission errors? Why is a passing CRC insufficient to identify the sender? Name a check that can help verify who sent the message.</p>
+          <details class="review-answer">
+            <summary>
+              <span class="review-reveal">Reveal answer</span>
+              <span class="review-hide">Hide answer</span>
+              <span class="review-visually-hidden"> to question 58</span>
+            </summary>
+            <div class="review-solution"><p>A passing CRC means the check found no error. Anyone can calculate an ordinary CRC because it uses no secret key. A message authentication code or a verified digital signature can help verify the message&#x27;s origin.</p></div>
+          </details>
+        </article>
+      </section>
+      <section class="review-part" id="design-problems" aria-labelledby="design-problems-heading">
+        <h2 id="design-problems-heading">Design problems</h2>
+        <p>Use the observations in each scenario to support your choices.</p>
+        <article class="review-question" id="question-59">
+          <h3><span>59.</span> Troubleshooting a sound link</h3>
+          <p>A team uses a speaker and microphone to send a short message. The receiver gets it right when the devices are 25 cm apart in a quiet room. It often gets it wrong when the devices are 2 m apart and a fan is running. The team wants to know how much distance and fan noise each matter.</p><ol class="review-options" type="a"><li>Describe two comparisons that let you test distance and fan noise separately.</li><li>What would you record over several attempts to decide which setup worked better?</li><li>Suppose turning off the fan at 2 m helps very little, but moving the devices closer while the fan is running helps a lot. Which change would you recommend for this setup, and what evidence supports it?</li></ol>
+        </article>
+        <article class="review-question" id="question-60">
+          <h3><span>60.</span> Helping a receiver recover a tone</h3>
+          <p>A receiver needs to recover a 2.0 kHz tone. Tests show a strong unwanted 9.0 kHz tone at the analog input. The ADC samples at 11.0 ksample/s. Option X adds an analog low-pass filter with a 3.5 kHz cutoff before the ADC. Option Y adds a digital notch filter at 2.0 kHz after the ADC.</p><ol class="review-options" type="a"><li>Which option would you choose? Explain what would happen to the desired tone if you chose the other option.</li><li>Describe a before-and-after test using the same two input tones. Name one measurement and describe what result would show an improvement.</li><li>The tone is used to control a device. What extra check could the device use to verify who authorized the action?</li></ol>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer shell">
+    <p>CYBER 327: Digital Communications with cybersecurity applications.</p>
+  </footer>
+</body>
+</html>
