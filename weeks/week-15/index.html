@@ -21,13 +21,168 @@
     </nav>
   </header>
   <main class="shell content-shell">
-    <p class="eyebrow">Scheduled Content</p>
-    <section class="page-intro locked-page">
-      <p class="kicker">Week 15 &middot; Week 15</p>
-      <h1>Not Yet Available</h1>
-      <p class="body">Rolling release begins at 11:59 PM the evening before the first lecture. The instructor may release it earlier.</p>
-      <a class="button" href="../">Return to all weeks</a>
+    <p class="eyebrow">Weekly Guide</p>
+    <section class="page-intro">
+      <p class="kicker">Week 15 · December 6-12, 2026</p>
+      <h1>Week 15: Antennas, Satellite Links, and GPS Security</h1>
     </section>
+
+    <aside class="callout rolling-guide-note">
+      <p class="eyebrow">Rolling Weekly Guide</p>
+      <h2>This week&#x27;s lecture material is complete.</h2>
+    </aside>
+
+    <div class="lesson-stack">
+    <article class="lesson">
+      <div class="lesson-heading">
+        <p class="lesson-number">Lecture 39 / Mon</p>
+        <h2>Antennas, Directionality, Gain, and Coverage Control</h2>
+        <p class="meta">December 7, 2026</p>
+        <a class="button" href="../../assets/slides/lecture-39-slides.pptx" download>Lectures 39 &amp; 40 combined slides (.pptx)</a>
+      </div>
+      <div class="topic-columns">
+        <section>
+          <h3>Digital Communications Foundations</h3>
+        <ul>
+          <li>Electrical signals, antennas and electromagnetic waves</li>
+          <li>Wavelength and antenna scale</li>
+          <li>Three-dimensional patterns, plane slices, directionality and dBi gain</li>
+          <li>Pointing, polarization and conceptual array steering</li>
+          <li>EIRP, received power and receiver margin</li>
+        </ul>
+        </section>
+        <section class="accent-panel">
+          <h3>Cybersecurity Connection</h3>
+        <ul>
+          <li>Directional coverage changes exposure but does not guarantee exclusive reception.</li>
+          <li>Antenna gain and positive margin support reception, while authenticity requires other evidence.</li>
+        </ul>
+        </section>
+      </div>
+    </article>
+    <article class="lesson">
+      <div class="lesson-heading">
+        <p class="lesson-number">Lecture 40 / Wed</p>
+        <h2>Satellite/GPS, Link Budgets, and Secure Link Synthesis</h2>
+        <p class="meta">December 9, 2026</p>
+        <a class="button" href="../../assets/slides/lecture-40-slides.pptx" download>Lectures 39 &amp; 40 combined slides (.pptx)</a>
+      </div>
+      <div class="topic-columns">
+        <section>
+          <h3>Digital Communications Foundations</h3>
+        <ul>
+          <li>Satellite relay legs, orbit tradeoffs and complete-path propagation delay</li>
+          <li>GPS one-way broadcasts, timing and range constraints</li>
+          <li>Multiple satellite measurements, pseudorange and receiver-clock bias</li>
+          <li>Timing-to-range conversion and the limits of position-error inference</li>
+        </ul>
+        </section>
+        <section class="accent-panel">
+          <h3>Cybersecurity Connection</h3>
+        <ul>
+          <li>Jamming disrupts useful reception, while spoofing can create a plausible false navigation result.</li>
+          <li>The authorized UT Austin 2013 yacht demonstration illustrates misleading GPS inputs in the tested setup.</li>
+          <li>Independent motion checks, receiver protections and supported authentication address different properties.</li>
+        </ul>
+        </section>
+      </div>
+    </article>
+    </div>
+
+    <section class="study-materials">
+      <p class="eyebrow">Recall and Apply</p>
+      <h2>Definitions and Formulas</h2>
+      <div class="topic-columns">
+        <section class="content-panel">
+          <h3>Important Definitions</h3>
+        <dl class="definition-list">
+          <div><dt>antenna</dt><dd>A structure coupling a circuit to an electromagnetic wave, in transmission or reception.</dd></div>
+          <div><dt>radiation pattern</dt><dd>Directional distribution of an antenna’s response. A two-dimensional plot is a slice of a three-dimensional pattern.</dd></div>
+          <div><dt>antenna gain</dt><dd>Directional response relative to a stated reference, including antenna efficiency. Passive gain does not add transmitter input power.</dd></div>
+          <div><dt>dBi</dt><dd>Gain relative to the ideal isotropic antenna. 0 dBi identifies that reference, not zero power.</dd></div>
+          <div><dt>polarization</dt><dd>Behavior of the electromagnetic wave’s electric-field direction. Matching antenna polarization affects coupling.</dd></div>
+          <div><dt>EIRP</dt><dd>Transmit power minus transmit-feed loss plus antenna gain toward the direction considered, expressed as an isotropic-equivalent level.</dd></div>
+          <div><dt>satellite relay</dt><dd>A connection with separate uplink and downlink radio legs.</dd></div>
+          <div><dt>GPS</dt><dd>A navigation system whose satellites broadcast signals used for timing and ranging. GPS uses medium Earth orbit.</dd></div>
+          <div><dt>pseudorange</dt><dd>An apparent range inferred from timing, including receiver-clock error and other effects before correction.</dd></div>
+          <div><dt>receiver-clock bias</dt><dd>The receiver clock’s offset from the reference time, estimated with position in the usual GPS solution.</dd></div>
+          <div><dt>GPS spoofing</dt><dd>Deceptive signals intended to make a susceptible receiver infer incorrect position or time.</dd></div>
+          <div><dt>jamming</dt><dd>Interference intended to disrupt reception or tracking.</dd></div>
+        </dl>
+        </section>
+        <section class="content-panel formula-panel">
+          <h3>Equations and Relationships</h3>
+        <ul class="formula-list">
+          <li><span class="formula-label">Wavelength in air</span><span class="equation">λ ≈ c/f, with c ≈ 3.00 × 10⁸ m/s. At 2.40 GHz, λ = 12.5 cm and an ideal half-wave scale is 6.25 cm. This is not a construction specification.</span></li>
+          <li><span class="formula-label">EIRP</span><span class="equation">EIRP<sub>dBm</sub> = P<sub>tx,dBm</sub> − L<sub>tx,dB</sub> + G<sub>tx,dBi</sub>.</span></li>
+          <li><span class="formula-label">Received level</span><span class="equation">P<sub>r,dBm</sub> = EIRP<sub>dBm</sub> − L<sub>path,dB</sub> + G<sub>rx,dBi</sub> − L<sub>rx,dB</sub>.</span></li>
+          <li><span class="formula-label">Power margin</span><span class="equation">margin<sub>dB</sub> = P<sub>r,dBm</sub> − threshold<sub>dBm</sub> for the supplied operating specification.</span></li>
+          <li><span class="formula-label">Worked example</span><span class="equation">20 − 2 + 8 = 26 dBm EIRP; 26 − 100 + 8 − 1 = −67 dBm received level. Against −80 dBm, margin = 13 dB.</span></li>
+          <li><span class="formula-label">Propagation delay</span><span class="equation">t = complete path length / propagation speed. Sum the relay legs before dividing; do not double a supplied complete one-way path.</span></li>
+          <li><span class="formula-label">Constructed relay paths</span><span class="equation">6,000 km gives 20 ms; 80,000 km gives ≈ 267 ms at 3.00 × 10⁸ m/s. These are one-way propagation values, excluding processing and queueing.</span></li>
+          <li><span class="formula-label">Range from corrected timing</span><span class="equation">r ≈ c × Δt. A 1 μs timing discrepancy corresponds to about 300 m of apparent range discrepancy.</span></li>
+          <li><span class="formula-label">Usual three-dimensional GPS unknowns</span><span class="equation">x, y, z and receiver-clock bias. Normally at least four usable satellite measurements are needed. A range discrepancy does not equal a guaranteed position error.</span></li>
+        </ul>
+        </section>
+      </div>
+    </section>
+
+
+    <section class="study-materials reference-materials">
+      <p class="eyebrow">Quick Reference</p>
+      <h2>Important Tables</h2>
+      <div class="reference-tables">
+      <section class="content-panel reference-table">
+        <h3>Antenna Choices and Their Limits</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Concept</th><th scope="col">Meaning and limit</th></tr></thead>
+          <tbody>
+          <tr><td>Omnidirectional pattern</td><td>Can be approximately uniform around a plane while varying strongly with elevation.</td></tr>
+          <tr><td>Directional pattern</td><td>A main beam and side lobes change response with angle. They are not a confidentiality boundary.</td></tr>
+          <tr><td>Polarization</td><td>Coupling depends on electric-field orientation as well as pointing.</td></tr>
+          <tr><td>Array steering</td><td>Controlled relative phase changes how element contributions combine in different directions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+      <section class="content-panel reference-table">
+        <h3>GPS Inputs and Protection</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Concept</th><th scope="col">Meaning and limit</th></tr></thead>
+          <tbody>
+          <tr><td>GPS broadcasts</td><td>A user receives one-way signals, rather than requesting its position from each satellite.</td></tr>
+          <tr><td>Timing and geometry</td><td>The receiver combines range constraints while estimating its clock bias.</td></tr>
+          <tr><td>Yacht case</td><td>UT Austin’s invited 2013 demonstration misled the tested navigation system. It does not establish universal behavior of modern receivers.</td></tr>
+          <tr><td>Independent checks</td><td>Confirm that backup heading, motion or time sources do not merely repeat the suspect GNSS input.</td></tr>
+          <tr><td>Receiver protections</td><td>Monitoring and supported authentication check particular properties. Navigation-data authentication alone does not establish every arrival-time property.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+      </div>
+    </section>
+
+
+    <section class="study-panel">
+      <p class="eyebrow">Check Your Understanding</p>
+      <h2>Study Questions</h2>
+        <ul class="questions">
+          <li>Why does received power change when the main beam moves away from the receiver?</li>
+          <li>Explain why 0 dBi does not mean zero received signal.</li>
+          <li>Calculate the received level and margin after the supplied 12 dB directional-gain reduction.</li>
+          <li>Why does a longer complete radio path have a larger propagation delay?</li>
+          <li>Why must a normal GPS receiver estimate clock bias as well as position?</li>
+          <li>Why is a 300 m pseudorange discrepancy not automatically a 300 m position error?</li>
+          <li>Explain a plausible spoofing mechanism and a useful independent check.</li>
+        </ul>
+    </section>
+
+    <nav class="pager" aria-label="Week navigation">
+      <a href="../week-14/">&larr; Week 14</a>
+      <span>End of course guides</span>
+    </nav>
   </main>
   <footer class="site-footer shell">
     <p>CYBER 327: Digital Communications with cybersecurity applications.</p>
